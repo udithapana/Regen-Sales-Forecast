@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regen Sales Forecast — Inquiries &amp; Forecast Tracker</title>
+<meta name="apple-mobile-web-app-title" content="Regen Sales">
+<meta name="description" content="Regen Sales Forecast — Regen Renewables internal sales inquiries and forecast tracker.">
+<meta name="theme-color" content="#16213a">
+<meta name="author" content="K U S Panagoda">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --navy:#16213a; --navy2:#22305a; --green:#039949; --green-ink:#036b34; --green-bg:#dcf5e6;
+  --red:#d92d20; --red-bg:#fee4e2; --amber:#b54708; --amber-bg:#fef0c7; --blue:#175cd3; --blue-bg:#d1e9ff;
+  --purple:#6941c6; --purple-bg:#ebe9fe; --grey-bg:#f2f4f7;
+  --ink:#101828; --ink2:#475467; --mute:#98a2b3; --line:#e4e7ec; --bg:#f5f6f8; --card:#fff; --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 0}
+.hrow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{width:34px;height:34px;border-radius:8px;background:#fff;object-fit:contain;padding:2px}
+.brand b{display:block;font-size:16px;letter-spacing:.2px}
+.wm{font-weight:800;letter-spacing:-.3px;white-space:nowrap}.wm .a{color:#205c36}.wm .b{color:#42965b}
+.brand .wm .a{color:#fff}.brand .wm .b{color:#7fd39a}
+.tagline{color:var(--ink2);font-size:13px;text-align:center;margin:2px 0 14px}
+.brand small{display:block;color:#b8c2d9;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:10px;height:36px;min-width:36px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ibtn:hover{background:rgba(255,255,255,.18)}
+.ibtn.bell{position:relative}
+.ibtn.inst{background:var(--green);font-weight:700}
+.ibtn.inst:hover{background:var(--green-ink)}
+@media (max-width:600px){.ibtn .lbl{display:none}}
+ol.steps{margin:6px 0 8px;padding-left:20px;font-size:14px}
+ol.steps li{margin:4px 0}
+.howto{background:var(--grey-bg);border-radius:10px;padding:10px 12px;margin:8px 0}
+.howto b.h{display:block;margin-bottom:2px}
+.ibtn.bell.on{color:#9ff0c2}
+.bell-dot{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#f79009;box-shadow:0 0 0 2px var(--navy)}
+.nbox{border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+.nbox.ok{background:var(--green-bg);color:#05603a}.nbox.warn{background:var(--amber-bg);color:#7a2e0e}.nbox.bad{background:var(--red-bg);color:#912018}
+nav.tabs{display:flex;gap:4px;max-width:1180px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;color:#b8c2d9;padding:9px 14px 11px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;font-weight:600}
+nav.tabs button.on{color:#fff;border-color:var(--green)}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 30px}
+footer{max-width:1180px;margin:0 auto;padding:10px 14px calc(18px + env(safe-area-inset-bottom));color:var(--mute);font-size:11.5px;text-align:center}
+h2{font-size:18px;margin:4px 0 12px}
+h3{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.sec{margin-bottom:12px}
+.sec h3{display:flex;align-items:center;gap:8px}
+.sec h3 .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 12px}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--ink2)}
+label.f .req{color:var(--red)}
+.f input,.f select,.f textarea,input.in,select.in,textarea.in{display:block;width:100%;margin-top:4px;padding:10px 11px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font-weight:400;color:var(--ink);min-height:42px}
+.f textarea,textarea.in{min-height:72px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.in:focus{outline:2px solid #a6e3c0;border-color:var(--green)}
+.f input[readonly]{background:var(--grey-bg)}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--ink2);font-weight:400;margin-top:4px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--grey-bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-height:42px}
+.btn.pri{background:var(--green);color:#fff}
+.btn.pri:hover{background:var(--green-ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.wa{background:#25d366;color:#06361b}
+.btn.out{background:#fff;border:1px solid #d0d5dd}
+.btn.red{background:var(--red-bg);color:var(--red)}
+.btn.sm{padding:6px 11px;min-height:34px;font-size:13.5px}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--grey-bg);color:var(--ink2);white-space:nowrap}
+.s-Open{background:var(--blue-bg);color:var(--blue)}.s-Committed{background:var(--purple-bg);color:var(--purple)}.s-Won{background:var(--green-bg);color:var(--green-ink)}
+.s-Lost{background:#f2f4f7;color:#667085;text-decoration:line-through}.s-OnHold{background:var(--amber-bg);color:var(--amber)}
+.g-red{background:var(--red-bg);color:var(--red)}.g-amb{background:var(--amber-bg);color:var(--amber)}.g-grn{background:var(--green-bg);color:var(--green-ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px;white-space:nowrap;cursor:pointer;color:var(--ink2)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .c{display:inline-block;margin-left:6px;font-size:12px;opacity:.8}
+.chip.warn .c{color:var(--red);opacity:1;font-weight:800}
+.chip.on.warn .c{color:#ffb4ab}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tools .in{margin:0;flex:1;min-width:180px}
+.tools select.in{flex:0 0 auto;width:auto}
+.ownchip{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 6px 5px 12px;font-weight:700;font-size:13.5px;margin:0 6px 10px 0}
+.ownchip button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.deal{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 12px 16px;cursor:pointer;overflow:hidden}
+.deal:hover{border-color:#b9c0cc}
+.deal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--line)}
+.deal.k-red::before{background:var(--red)}.deal.k-amb::before{background:#f79009}.deal.k-ok::before{background:var(--blue)}.deal.k-won::before{background:var(--green)}.deal.k-hold::before{background:#fdb022}
+.deal .t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.deal .ref{font-weight:800;color:var(--ink);font-size:13px}
+.deal .cu{font-weight:700;font-size:15.5px;margin:5px 0 2px}
+.deal .m{font-size:13.5px;color:var(--ink2)}
+.deal .m b{color:var(--ink)}
+.deal .b{display:flex;gap:8px;margin-top:7px;font-size:12.5px;color:var(--ink2);align-items:flex-start}
+.deal .b .na{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.od{color:var(--red);font-weight:700}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.warnbox{background:var(--amber-bg);color:#7a2e0e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:8px}
+.okbox{background:var(--green-bg);color:#05603a;border-radius:10px;padding:10px 12px;font-size:13.5px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:40;display:flex;justify-content:flex-end}
+.sheet{background:var(--bg);width:min(760px,100%);height:100%;overflow-y:auto;box-shadow:-10px 0 40px rgba(0,0,0,.2);animation:slide .18s ease-out}
+@keyframes slide{from{transform:translateX(30px);opacity:.5}to{transform:none;opacity:1}}
+.shead{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px}
+.shead .ref{font-weight:800;font-size:13px;color:#b8c2d9}
+.shead .cu{font-weight:800;font-size:18px;line-height:1.25}
+.shead small{color:#b8c2d9}
+.sbody{padding:14px}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;font-size:14px}
+.dl dt{color:var(--ink2)}
+.dl dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.money div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.money b{display:block;font-size:16px}
+.money span{font-size:12px;color:var(--ink2);font-weight:600}
+.dialog{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:60;display:grid;place-items:center;padding:14px}
+.dialog .card{width:min(520px,100%);max-height:92vh;overflow-y:auto}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--ink2);padding:6px 0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 12px 18px;border-left:2px solid var(--line);margin-left:6px}
+.tl li::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.tl .w{font-size:12px;color:var(--ink2)}
+.tl .a{font-weight:700;font-size:13.5px}
+.tl .x{font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer}
+.kpi .v{font-size:24px;font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi .v small{font-size:13px;font-weight:700;color:var(--ink2)}
+.kpi .l{font-size:12.5px;color:var(--ink2);font-weight:600}
+.kpi .s{font-size:12px;color:var(--mute)}
+.kpi.red .v{color:var(--red)}.kpi.amb .v{color:var(--amber)}.kpi.grn .v{color:var(--green-ink)}.kpi.nav .v{color:var(--navy)}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(110px,170px) 1fr minmax(74px,auto);gap:8px;align-items:center;font-size:13px}
+.bar.click{cursor:pointer}.bar.click:hover .nm{text-decoration:underline}
+.bar .tr{position:relative;background:var(--grey-bg);border-radius:6px;height:16px;overflow:hidden}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;background:var(--navy2);border-radius:6px}
+.bar .fl.lt{background:#b2c3e8}.bar .fl.g{background:var(--green)}.bar .fl.r{background:var(--red)}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .vv{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin:-4px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.tblw{overflow-x:auto;margin:0 -4px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{font-size:11.5px;color:var(--ink2);text-align:right;padding:6px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.t td{padding:8px;text-align:right;border-bottom:1px solid var(--grey-bg);white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t tr.click{cursor:pointer}table.t tr.click:hover td{background:#fafbfc}
+table.t tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+table.t .z{color:#c0c6d0}
+table.t .r{color:var(--red);font-weight:700}
+.nx{display:flex;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--grey-bg);cursor:pointer;font-size:13.5px}
+.nx:first-child{border-top:0}
+.nx .d{width:62px;flex:0 0 62px;font-weight:700;font-size:12.5px}
+.nx .w{flex:1;min-width:0}
+.nx .w small{display:block;color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:90;max-width:92vw;font-size:14px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.err{background:var(--red)}
+#busy{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.55);display:none;place-items:center}
+#busy div{width:38px;height:38px;border:4px solid var(--green-bg);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.login{max-width:400px;margin:40px auto}
+.login .logo{display:block;width:120px;margin:0 auto 10px}
+.menu{position:absolute;right:14px;top:calc(52px + env(safe-area-inset-top));background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.25);min-width:230px;overflow:hidden;z-index:30}
+.menu button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;background:#fff;cursor:pointer;border-bottom:1px solid var(--grey-bg)}
+.menu button:hover{background:var(--grey-bg)}
+.menu .who{padding:12px 14px;background:var(--grey-bg);font-size:13px}
+.small{font-size:12.5px;color:var(--ink2)}
+.mrow{display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(3,minmax(60px,.6fr)) 70px;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid var(--grey-bg)}
+.mrow.h{font-size:11.5px;color:var(--ink2);font-weight:700;border-top:0;padding-top:2px}
+.mrow .n{text-align:center;font-weight:700}
+.mrow .nm small{display:block;color:var(--ink2);font-size:12px}
+.mrow.off{opacity:.55}
+.qual{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px}
+@media (max-width:600px){
+  .list{grid-template-columns:1fr}
+  .dl{grid-template-columns:118px 1fr}
+  .brand small{max-width:170px}
+  .tools select.in{flex:1 1 140px}
+  .dgrid{grid-template-columns:1fr}
+  .bar{grid-template-columns:minmax(80px,120px) 1fr minmax(66px,auto)}
+  .mrow{grid-template-columns:1fr 50px 50px 64px}.mrow .hid{display:none}
+  .kpi .v{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="busy"><div></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+// ====== CONFIG ======
+// Paste the Apps Script web app /exec URL here after you deploy Code.gs (it can also be entered on the sign-in screen).
+const API_URL_DEFAULT = 'PASTE_YOUR_WEB_APP_URL_HERE';
+const APP_VERSION = '1.0';
+const APP_NAME = 'Regen Sales Forecast';
+// localStorage keys — this app's own keys only (several apps share udithapana.github.io)
+const LS = { api: 'rsf_api', auth: 'rsf_auth', name: 'rsf_name', push: 'rsf_push', installed: 'rsf_installed', wa: 'rsf_wa' };
+const LIVE = ['Open', 'Committed', 'On Hold'];   // still being worked
+const PIPE = ['Open', 'Committed'];              // counted in the forecast
+const DONE = ['Won', 'Lost'];
+const ATTN = ['ACTION OVERDUE', 'CLOSE DATE PASSED', 'NO NEXT ACTION', 'NOT UPDATED'];
+
+const S = { api: '', token: '', me: null, staff: [], lists: {}, settings: { staleDays: 7 }, deals: [], others: [],
+  tab: '', chip: 'attention', q: '', execF: '', prodF: '', monthF: '', sort: 'urgent', dashExec: '', openId: null, teamList: null };
+
+// ====== UTIL ======
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eq = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+function fmt(d, withYear) {
+  if (!d) return '';
+  const x = new Date(d); if (isNaN(x)) return String(d);
+  return x.toLocaleString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short', year: withYear ? 'numeric' : undefined, hour: 'numeric', minute: '2-digit', hour12: true });
+}
+function fmtDay(s, short) {
+  if (!s) return '';
+  const x = new Date(String(s).length === 10 ? s + 'T00:00:00+05:30' : s);
+  return isNaN(x) ? String(s) : x.toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short', year: short ? undefined : 'numeric' });
+}
+function fmtMonth(m) {
+  if (!m) return '';
+  const x = new Date(m + '-01T00:00:00+05:30');
+  return isNaN(x) ? m : x.toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', month: 'short', year: 'numeric' });
+}
+function slNow() { // parts of current Sri Lanka date/time
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { day: g('year') + '-' + g('month') + '-' + g('day'), time: (g('hour') === '24' ? '00' : g('hour')) + ':' + g('minute') };
+}
+const today = () => slNow().day;
+function addDays(day, n) { const d = new Date(day + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function addMonths(m, n) { const d = new Date(m + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); }
+const dayDiff = (a, b) => Math.round((new Date(a + 'T00:00:00Z') - new Date(b + 'T00:00:00Z')) / 864e5);
+function rel(d) {
+  const ms = new Date(d).getTime() - Date.now(), a = Math.abs(ms);
+  const t = a < 36e5 ? Math.round(a / 6e4) + ' min' : a < 864e5 ? Math.round(a / 36e5) + ' h' : Math.round(a / 864e5) + ' d';
+  return ms >= 0 ? 'in ' + t : t + ' ago';
+}
+const num = v => Number(v) || 0;
+function mn(n) {   // LKR in millions, as the team writes it
+  n = num(n);
+  if (Math.abs(n) >= 1e9) return Math.round(n / 1e6).toLocaleString('en-US') + ' Mn';
+  if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + ' Mn';
+  if (Math.abs(n) >= 1e3) return Math.round(n / 1e3) + 'k';
+  return String(Math.round(n));
+}
+const lkr = n => n === '' || n === null || n === undefined ? '' : 'LKR ' + Math.round(num(n)).toLocaleString('en-US');
+function waNum(s) {
+  let d = String(s || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length === 9) d = '94' + d; else if (d.length === 10 && d[0] === '0') d = '94' + d.slice(1);
+  return d;
+}
+const WA_PKG = { normal: 'com.whatsapp', business: 'com.whatsapp.w4b' };
+const waChoice = () => lsGet(LS.wa) || 'normal';
+function waLink(n, text) {
+  const web = 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '');
+  const pkg = WA_PKG[waChoice()];
+  if (!pkg || !/Android/i.test(navigator.userAgent)) return web;
+  return 'intent://send/?phone=' + n + (text ? '&text=' + encodeURIComponent(text) : '') + '#Intent;scheme=whatsapp;package=' + pkg +
+    ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+}
+document.addEventListener('click', e => {   // intent: links must open in the same window
+  const a = e.target.closest && e.target.closest('a[href^="intent:"]');
+  if (a) { e.preventDefault(); location.href = a.href; }
+}, true);
+function toast(msg, err) {
+  const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, err ? 6000 : 3000);
+}
+function busy(on) { $('#busy').style.display = on ? 'grid' : 'none'; }
+function opts(list, sel, blank) {
+  return (blank !== undefined ? `<option value="">${esc(blank)}</option>` : '') +
+    list.map(v => `<option ${String(v) === String(sel) ? 'selected' : ''}>${esc(v)}</option>`).join('') +
+    (sel && !list.map(String).includes(String(sel)) ? `<option selected>${esc(sel)}</option>` : '');
+}
+const L = k => (S.lists && S.lists[k]) || [];
+
+// ====== DEAL RULES (same as the server) ======
+const isLive = d => LIVE.includes(d.status);
+const isPipe = d => PIPE.includes(d.status);
+const weightedOf = d => num(d.amount) > 0 && d.prob !== '' && d.prob !== null ? Math.round(num(d.amount) * num(d.prob) / 100) : 0;
+const monthOf = d => d.fMonth || (d.closeDate ? String(d.closeDate).slice(0, 7) : '');
+function qualityOf(d) {
+  if (!isLive(d)) return '';
+  return (!d.exec || !(num(d.amount) > 0) || !d.stage || d.prob === '' || d.prob === null || !d.closeDate) ? 'UPDATE REQUIRED' : 'FORECAST READY';
+}
+function flagOf(d) {
+  if (!isLive(d)) return '';
+  const t = today();
+  if (d.nextDate && d.nextDate < t) return 'ACTION OVERDUE';
+  if (!isPipe(d)) return 'ON HOLD';
+  if (d.closeDate && d.closeDate < t) return 'CLOSE DATE PASSED';
+  if (!d.nextDate) return 'NO NEXT ACTION';
+  if (!d.lastUpdate || Date.now() - new Date(d.lastUpdate).getTime() > S.settings.staleDays * 864e5) return 'NOT UPDATED';
+  return 'ON TRACK';
+}
+const needsAttention = d => ATTN.includes(flagOf(d)) || qualityOf(d) === 'UPDATE REQUIRED';
+const FLAG_RANK = { 'ACTION OVERDUE': 0, 'CLOSE DATE PASSED': 1, 'NO NEXT ACTION': 2, 'NOT UPDATED': 3, 'ON TRACK': 4, 'ON HOLD': 5, '': 6 };
+const flagCls = f => f === 'ACTION OVERDUE' || f === 'CLOSE DATE PASSED' ? 'g-red' : f === 'ON TRACK' ? 'g-grn' : f === 'ON HOLD' ? 's-OnHold' : 'g-amb';
+const statCls = s => 's-' + String(s || '').replace(/\s/g, '');
+const isLead = () => S.me && S.me.role === 'lead';
+const isViewer = () => S.me && S.me.role === 'viewer';
+const canEdit = d => isLead() || (S.me.role === 'member' && eq(d.exec, S.me.name));
+const sellers = () => S.staff.filter(s => s.role !== 'viewer').map(s => s.name);
+const dealsOf = name => S.deals.filter(d => !name || eq(d.exec, name));
+const dealById = id => S.deals.find(d => d.id === id);
+
+// ====== API ======
+async function call(action, body) {
+  if (!S.api || /PASTE_/.test(S.api)) throw new Error('Set the server (web app) URL first');
+  const res = await fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token: S.token }, body || {})) });
+  let j;
+  try { j = await res.json(); } catch (e) { throw new Error('Server did not answer — check your connection'); }
+  if (!j.ok) {
+    if (/sign in again/i.test(j.error) && action !== 'login') { signOut(true); }
+    throw new Error(j.error);
+  }
+  return j.data;
+}
+async function act(fn, okMsg) {
+  busy(true);
+  try { const r = await fn(); if (okMsg) toast(okMsg); return r; }
+  catch (e) { toast(e.message, true); throw e; }
+  finally { busy(false); }
+}
+function applyDeals(d) { S.deals = d.deals || []; S.others = d.others || []; }
+function mergeDeal(deal) {
+  const i = S.deals.findIndex(x => x.id === deal.id);
+  if (i >= 0) S.deals[i] = deal; else S.deals.unshift(deal);
+}
+
+// ====== START ======
+async function start() {
+  S.api = lsGet(LS.api) || API_URL_DEFAULT;
+  S.token = lsGet(LS.auth) || '';
+  if (!S.token) return renderLogin();
+  try { await act(boot); }
+  catch (e) { if (!S.token) return; $('#app').innerHTML = `<main><div class="card empty">Could not load: ${esc(e.message)}<br><br><button class="btn pri" onclick="start()">Try again</button> <button class="btn out" onclick="signOut()">Sign out</button></div></main>`; }
+}
+async function boot() {
+  const d = await call('boot');
+  Object.assign(S, { me: d.me, staff: d.staff, lists: d.lists, settings: d.settings || S.settings });
+  applyDeals(d);
+  if (!S.tab || !tabsFor().some(t => t[0] === S.tab)) S.tab = tabsFor()[0][0];
+  render();
+  if (!PUSH.done) initPush();
+  openFromHash();
+}
+function openFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^OPP-/.test(h) && dealById(h) && S.openId !== h) openDeal(h);
+}
+function signOut(silent) {
+  lsSet(LS.auth, null); S.token = ''; S.me = null; S.tab = ''; S.deals = []; S.others = []; S.teamList = null; S.dashExec = ''; S.execF = ''; PUSH.done = null; PUSH.state = 'unknown';
+  if (!silent) renderLogin(); else setTimeout(renderLogin, 0);
+}
+let pollT;
+function poll() {
+  clearInterval(pollT);
+  pollT = setInterval(async () => {
+    if (document.hidden || !S.token || $('.dialog') || $('#busy').style.display === 'grid') return;
+    try {
+      const d = await call('deals'); applyDeals(d);
+      if (!S.openId && !(document.activeElement && document.activeElement.closest('form'))) renderView();
+    } catch (e) { /* keep last data */ }
+  }, 90000);
+}
+
+// ====== LOGIN ======
+async function renderLogin() {
+  const api = S.api && !/PASTE_/.test(S.api) ? S.api : '';
+  $('#app').innerHTML = `
+  <main><div class="login card">
+    <img class="logo" src="regen-logo.png" alt="Regen">
+    <h2 style="text-align:center;margin-bottom:0;font-size:28px"><span class="wm"><span class="a">Regen</span> <span class="b">Sales</span></span></h2>
+    <p class="tagline">Inquiries &amp; Forecast Tracker</p>
+    <form id="lf">
+      <label class="f">Your name<select id="ln" required><option value="">Loading…</option></select></label>
+      <label class="f" style="margin-top:10px">PIN<input id="lp" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="4–6 digits"></label>
+      <button class="btn pri" style="width:100%;margin-top:14px">Sign in</button>
+      <details class="more" ${api ? '' : 'open'}><summary>Server link</summary>
+        <label class="f">Web app URL<input id="la" value="${esc(api)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <button type="button" class="btn out sm" style="margin-top:8px" id="lsv">Save & reload names</button>
+      </details>
+    </form>
+    <p class="small" style="text-align:center;margin-top:14px">Ask the Sales Lead for your PIN.</p>
+    <button type="button" class="btn out instbtn" id="lins" style="width:100%;display:${canInstall() ? '' : 'none'}">⬇ Install Regen Sales on this phone</button>
+  </div></main>${footerHtml()}`;
+  const loadNames = async () => {
+    const sel = $('#ln');
+    try {
+      const names = await call('names');
+      const last = lsGet(LS.name);
+      sel.innerHTML = '<option value="">Choose your name</option>' + names.map(n => `<option ${n === last ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    } catch (e) { sel.innerHTML = `<option value="">${esc(e.message)}</option>`; }
+  };
+  $('#lins').onclick = installApp;
+  $('#lsv').onclick = () => { S.api = $('#la').value.trim(); lsSet(LS.api, S.api); loadNames(); };
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault();
+    const name = $('#ln').value, pin = $('#lp').value.trim();
+    if (!name) return toast('Choose your name', true);
+    try {
+      const d = await act(() => call('login', { name, pin }));
+      S.token = d.token; lsSet(LS.auth, d.token); lsSet(LS.name, name);
+      S.tab = ''; await act(boot); poll();
+    } catch (e) { /* toast shown */ }
+  };
+  loadNames();
+}
+const footerHtml = () => `<footer>© ${new Date().getFullYear()} Regen Renewables (Pvt) Ltd. All rights reserved. Confidential — for internal use of Regen Renewables (Pvt) Ltd. only.<br>Developed by K U S Panagoda · v${APP_VERSION}</footer>`;
+
+// ====== SHELL ======
+function tabsFor() {
+  if (isLead()) return [['dash', 'Team dashboard'], ['deals', 'All deals'], ['new', '＋ New inquiry'], ['team', 'Team']];
+  if (isViewer()) return [['dash', 'Dashboard'], ['deals', 'All deals']];
+  return [['dash', 'My dashboard'], ['deals', 'My deals'], ['new', '＋ New inquiry']];
+}
+function render() {
+  $('#app').innerHTML = `
+  <header>
+    <div class="hrow">
+      <div class="brand"><img src="regen-logo.png" alt=""><div><b class="wm"><span class="a">Regen</span> <span class="b">Sales</span></b><small>${esc(S.me.name)} · ${esc(S.me.roleLabel)}</small></div></div>
+      <button class="ibtn inst instbtn" id="ins" title="Install the app" aria-label="Install the app" style="display:none">⬇<span class="lbl">Install</span></button>
+      <button class="ibtn bell" id="bl" title="Notifications" aria-label="Notifications">🔔<i class="bell-dot" id="bd" style="display:none"></i></button>
+      <button class="ibtn" id="rf" title="Refresh" aria-label="Refresh">⟳</button>
+      <button class="ibtn" id="mn" title="Menu" aria-label="Menu">☰</button>
+    </div>
+    <nav class="tabs">${tabsFor().map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('')}</nav>
+  </header>
+  <main id="view"></main>${footerHtml()}`;
+  $$('nav.tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); window.scrollTo(0, 0); });
+  $('#rf').onclick = () => act(boot, 'Updated');
+  $('#mn').onclick = toggleMenu;
+  $('#bl').onclick = openNotify;
+  $('#ins').onclick = installApp;
+  setInstallBtn();
+  setBell();
+  renderView();
+}
+function renderView() {
+  const v = $('#view'); if (!v) return;
+  if (S.tab === 'new') return renderNew(v);
+  if (S.tab === 'deals') return renderDeals(v);
+  if (S.tab === 'team') return renderTeam(v);
+  return renderDash(v);
+}
+function toggleMenu() {
+  const old = $('.menu'); if (old) return old.remove();
+  const m = document.createElement('div');
+  m.className = 'menu';
+  m.innerHTML = `<div class="who"><b>${esc(S.me.name)}</b><br>${esc(S.me.roleLabel)}</div>
+    <button data-a="install" class="instbtn" style="display:${canInstall() ? '' : 'none'}">⬇ Install the app</button>
+    <button data-a="xl">⬇ Download Excel</button>${isLead() ? '<button data-a="team">👥 Team members</button>' : ''}${/Android/i.test(navigator.userAgent) ? `<button data-a="wa">💬 WhatsApp app: ${{ normal: 'WhatsApp', business: 'WhatsApp Business', ask: 'phone default' }[waChoice()]}</button>` : ''}
+    <button data-a="alerts">🔔 Phone notifications</button><button data-a="pin">🔑 Change PIN</button>
+    <button data-a="about">📄 About this app</button><button data-a="out">↩ Sign out</button>`;
+  $('header').appendChild(m);
+  m.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    m.remove();
+    if (a === 'out') signOut();
+    if (a === 'pin') pinDialog();
+    if (a === 'alerts') openNotify();
+    if (a === 'install') installApp();
+    if (a === 'xl') downloadExcel(S.deals, isLead() || isViewer() ? 'All deals' : 'My deals');
+    if (a === 'team') { S.tab = 'team'; render(); }
+    if (a === 'wa') dialog(`<h3>Which WhatsApp should the buttons open?</h3>
+      <p class="small" style="margin-top:0">Saved on this phone only. If the chosen app is not installed, the phone uses whichever WhatsApp it has.</p>
+      <div class="grid">${[['normal', 'WhatsApp', 'The normal WhatsApp app'], ['business', 'WhatsApp Business', 'e.g. a company number'], ['ask', 'Phone default', 'Let the phone decide']]
+        .map(([k, t, d]) => `<button class="btn ${waChoice() === k ? 'pri' : 'out'}" data-wa="${k}" style="flex-direction:column;align-items:flex-start;text-align:left"><span>${waChoice() === k ? '✓ ' : ''}${t}</span><span class="small" style="font-weight:400;color:inherit;opacity:.85">${d}</span></button>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn out" data-close>Close</button></div>`, d => {
+        $$('[data-wa]', d).forEach(b => b.onclick = () => { lsSet(LS.wa, b.dataset.wa); d.remove(); toast('WhatsApp buttons will open ' + b.querySelector('span').textContent.replace('✓ ', '')); });
+      });
+    if (a === 'about') dialog(`<h3>Regen Sales — Inquiries &amp; Forecast Tracker</h3>
+      <p class="small">Every inquiry is kept here as a deal with an Opportunity ID. Each sales executive keeps their own deals up to date; the Sales Lead sees the whole team and can change or re-assign any deal. The Google Sheet "Opportunities" is the official record.</p>
+      <p class="small"><b>Pipeline</b> = Open + Committed deals. <b>Weighted forecast</b> = Forecast amount × Probability. On Hold, Won and Lost deals are not in the pipeline.</p>
+      <p class="small"><b>Weekly rule:</b> update the stage, probability, expected close and next action of every open deal at least every ${S.settings.staleDays} days.<br>
+      A deal is <b>FORECAST READY</b> when it has the sales executive, forecast amount, stage, probability and expected close. Otherwise it shows <b>UPDATE REQUIRED</b>.</p>
+      <p class="small"><b>Flags:</b> ACTION OVERDUE (next action date passed) · CLOSE DATE PASSED · NO NEXT ACTION · NOT UPDATED (more than ${S.settings.staleDays} days).</p>
+      <div class="row"><span class="sp"></span><button class="btn out" data-close>Close</button></div>`);
+  };
+  setTimeout(() => document.addEventListener('click', function off(ev) { if (!m.contains(ev.target) && ev.target.id !== 'mn') { m.remove(); } document.removeEventListener('click', off); }), 0);
+}
+function dialog(html, onMount) {
+  const d = document.createElement('div');
+  d.className = 'dialog';
+  d.innerHTML = `<div class="card">${html}</div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.remove(); });
+  if (onMount) onMount(d);
+  return d;
+}
+function pinDialog() {
+  dialog(`<h3>Change PIN</h3><form id="pf"><label class="f">Current PIN<input id="p0" type="password" inputmode="numeric" required></label>
+    <label class="f" style="margin-top:8px">New PIN (4–6 digits)<input id="p1" type="password" inputmode="numeric" pattern="\\d{4,6}" required></label>
+    <div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" class="btn out" data-close>Cancel</button><button class="btn pri">Save</button></div></form>`, d => {
+    $('#pf', d).onsubmit = async ev => {
+      ev.preventDefault();
+      try { const r = await act(() => call('changePin', { oldPin: $('#p0', d).value, newPin: $('#p1', d).value }), 'PIN changed'); S.token = r.token; lsSet(LS.auth, r.token); d.remove(); } catch (e) { }
+    };
+  });
+}
+function confirmInline(btn, msg) {   // first tap asks, second tap confirms (no browser pop-ups)
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = '1'; const old = btn.textContent; btn.textContent = msg;
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = old; } }, 4000);
+  return false;
+}
+
+// ====== PHONE NOTIFICATIONS (Firebase Cloud Messaging) ======
+const FB_VER = '10.12.2';
+const PUSH = { cfg: null, token: '', state: 'unknown', err: '', done: null };   // unsupported | blocked | off | on | unready | error | unknown
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+function loadScript(src) {
+  return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('Could not load ' + src.split('/').pop() + ' — check your internet connection')); document.head.appendChild(el); });
+}
+let fbP;
+async function fbMessaging() {
+  if (!fbP) fbP = (async () => {
+    await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app-compat.js`);
+    await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-messaging-compat.js`);
+    if (!(await firebase.messaging.isSupported())) throw new Error('This browser cannot receive app notifications');
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(PUSH.cfg.config);
+    return firebase.messaging(app);
+  })().catch(e => { fbP = null; throw e; });
+  return fbP;
+}
+async function pushToken() {
+  const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+  await navigator.serviceWorker.ready;
+  const m = await fbMessaging();
+  const t = await m.getToken({ vapidKey: PUSH.cfg.vapid, serviceWorkerRegistration: reg });
+  if (!t) throw new Error('No notification token from Google');
+  return t;
+}
+function setBell() {
+  const dot = $('#bd'), b = $('#bl'); if (!dot || !b) return;
+  dot.style.display = ['off', 'blocked', 'error'].includes(PUSH.state) ? 'block' : 'none';
+  b.classList.toggle('on', PUSH.state === 'on');
+}
+function pushErrorText(m) {
+  m = String(m || '');
+  if (/unknown action/i.test(m)) return 'The server is still running old code. In Apps Script: Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy. Then reopen the app.';
+  if (/failed to fetch|network|load failed/i.test(m)) return 'No internet connection, or the server could not be reached. Check the connection and try again.';
+  return m;
+}
+function deviceName() {
+  const ua = navigator.userAgent;
+  const os = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'Device';
+  return os + (isStandalone() ? ' · installed app' : ' · browser') + ' · ' + new Date().toLocaleDateString('en-GB');
+}
+function initPush() { PUSH.done = initPushRun().finally(() => { setBell(); if ($('#pushDlg')) openNotify(); }); return PUSH.done; }
+async function initPushRun() {
+  PUSH.state = 'unknown'; PUSH.err = '';
+  if (!pushSupported()) { PUSH.state = 'unsupported'; return; }
+  try { PUSH.cfg = await withTimeout(call('pushConfig'), 20000, 'The server did not answer'); }
+  catch (e) { PUSH.state = 'error'; PUSH.err = pushErrorText(e.message); return; }
+  if (!PUSH.cfg.ready) { PUSH.state = 'unready'; return; }
+  if (Notification.permission === 'denied') { PUSH.state = 'blocked'; return; }
+  if (Notification.permission !== 'granted') { PUSH.state = 'off'; return; }
+  try {   // already allowed: keep this phone's token fresh on the server
+    const t = await withTimeout(pushToken(), 25000, 'Google did not answer in time');
+    if (t !== lsGet(LS.push) || !PUSH.cfg.devices) { await call('pushRegister', { token_fcm: t, device: deviceName() }); lsSet(LS.push, t); }
+    PUSH.token = t; PUSH.state = 'on';
+  } catch (e) { PUSH.state = 'off'; PUSH.err = pushErrorText(e.message); }
+  clearShownNotifications();
+}
+async function clearShownNotifications() {
+  try { const reg = await navigator.serviceWorker.getRegistration('./'); if (reg) (await reg.getNotifications()).forEach(n => n.close()); } catch (e) { }
+  try { if (navigator.clearAppBadge) await navigator.clearAppBadge(); } catch (e) { }
+}
+function notifyWho() {
+  if (isLead()) return 'new inquiries from the team, deals that are Won, Lost or Committed, and the morning team summary';
+  if (isViewer()) return 'the weekly sales summary';
+  return 'deals the Sales Lead gives you or changes, comments on your deals, and a morning count of actions due and deals to update';
+}
+function openNotify() {
+  const old = $('#pushDlg'); if (old) old.closest('.dialog').remove();
+  const st = PUSH.state;
+  const msg = {
+    on: `<div class="nbox ok">🔔 Notifications are <b>on</b> for this ${isStandalone() ? 'app' : 'browser'}.</div>`,
+    off: `<div class="nbox warn">🔕 Notifications are <b>off</b> on this phone.</div>`,
+    blocked: `<div class="nbox bad">🔕 Notifications are <b>blocked</b> on this phone.</div>${permHowTo()}`,
+    unready: `<div class="nbox warn">Phone notifications aren't set up on the server yet.</div><p class="small">Ask K U S Panagoda to finish the notification setup (README → Phone notifications).</p>`,
+    unsupported: `<div class="nbox warn">This browser can't receive app notifications.</div><p class="small">Use Chrome on Android, or on iPhone add the app to the Home Screen first (iOS 16.4 or newer).</p>`,
+    error: `<div class="nbox bad">⚠ Couldn't check notifications.</div><p class="small">${esc(PUSH.err)}</p>`,
+    unknown: `<div class="nbox warn">Checking…</div>`
+  }[st];
+  dialog(`<h3 id="pushDlg">Phone notifications</h3>
+    <p class="small" style="margin-top:0">A pop-up on your phone and a badge on the Regen Sales icon until you open it. Tapping it opens the deal.</p>
+    ${msg}
+    <p class="small">You'll be notified about ${notifyWho()}.</p>
+    ${!isStandalone() && st !== 'unsupported' ? '<p class="small">Tip: install the app (Chrome ⋮ → Install app / Add to Home screen) so notifications show as “Regen Sales”.</p>' : ''}
+    ${st === 'off' && PUSH.err ? `<p class="small">Last problem: ${esc(PUSH.err)}</p><details class="more"><summary>Blocked? How to allow notifications</summary>${permHowTo()}</details>` : ''}
+    <div class="row" style="margin-top:10px">
+      ${st === 'off' ? '<button class="btn pri" id="pushOn">Turn on notifications</button>' : ''}
+      ${st === 'error' || (st === 'off' && PUSH.err) ? '<button class="btn out" id="pushRetry">Try again</button>' : ''}
+      ${st === 'blocked' ? '<button class="btn pri" id="pushRetry">Check again</button>' : ''}
+      ${st === 'on' ? '<button class="btn pri" id="pushTest">Send me a test</button><button class="btn out" id="pushOff">Turn off on this phone</button>' : ''}
+      <span class="sp"></span><button class="btn out" data-close>Close</button>
+    </div>`, d => {
+    const btn = (id, fn) => { const b = $('#' + id, d); if (b) b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { toast(e.message, true); } finally { b.disabled = false; } }; };
+    btn('pushRetry', async () => { d.remove(); PUSH.state = 'unknown'; openNotify(); await initPush(); });
+    btn('pushOn', async () => {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') {
+        PUSH.state = perm === 'denied' ? 'blocked' : 'off';
+        if (perm !== 'denied') PUSH.err = 'The phone did not show the “Allow” question. Use the steps under “Blocked?” below.';
+        setBell(); d.remove(); openNotify(); return;
+      }
+      let t;
+      try { t = await withTimeout(pushToken(), 25000, 'Google did not answer in time — check the internet connection'); }
+      catch (err) { PUSH.err = pushErrorText(err.message); d.remove(); openNotify(); throw err; }
+      await call('pushRegister', { token_fcm: t, device: deviceName() }); lsSet(LS.push, t);
+      PUSH.token = t; PUSH.state = 'on'; PUSH.err = ''; setBell(); d.remove(); openNotify(); toast('Notifications turned on');
+    });
+    btn('pushTest', async () => { await call('pushTest'); toast('Test sent — close the app to see it'); });
+    btn('pushOff', async () => {
+      const t = PUSH.token || lsGet(LS.push);
+      if (t) await call('pushUnregister', { token_fcm: t });
+      try { (await fbMessaging()).deleteToken(); } catch (err) { }
+      lsSet(LS.push, null); PUSH.token = ''; PUSH.state = 'off'; setBell(); d.remove(); openNotify(); toast('Notifications turned off on this phone');
+    });
+  });
+}
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function permHowTo() {
+  const site = location.hostname || 'udithapana.github.io';
+  const shared = `<p class="small">This setting is shared by all apps on <b>${esc(site)}</b> (e.g. Regen360°, Design Jobs) — allowing it fixes them all.</p>`;
+  if (isIOS()) return `<div class="howto"><b class="h">iPhone / iPad</b><ol class="steps">
+      <li>Open the iPhone <b>Settings</b> app → <b>Notifications</b>.</li>
+      <li>Tap <b>Regen Sales</b> → turn on <b>Allow Notifications</b>.</li>
+      <li>Come back here and tap <b>Check again</b>.</li></ol>
+      <p class="small">Not in the list? Open the app from the Home Screen icon (Safari → Share ⬆ → Add to Home Screen first).</p></div>`;
+  if (isAndroid()) return `<div class="howto"><b class="h">Android</b><ol class="steps">
+      <li>${isStandalone() ? 'Long-press the <b>Regen Sales</b> icon → <b>ⓘ App info</b> → <b>Notifications</b> → on.' : 'Tap the <b>icon left of the web address</b> → <b>Permissions</b> (or Notifications) → <b>Allow</b>.'}</li>
+      <li>Or Chrome <b>⋮</b> → Settings → Site settings → Notifications → <b>${esc(site)}</b> → Allow.</li>
+      <li>Come back here and tap <b>Check again</b>.</li></ol>
+      <p class="small">Xiaomi / Redmi / POCO: also Settings → Apps → Manage apps → <b>Chrome</b> → Notifications → on.</p></div>${shared}`;
+  return `<div class="howto"><b class="h">Computer (Chrome / Edge)</b><ol class="steps">
+      <li>Click the <b>icon left of the web address</b> → <b>Site settings</b> → Notifications → <b>Allow</b>.</li>
+      <li>Reload the page.</li></ol></div>${shared}`;
+}
+
+// ====== INSTALL THE APP ======
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; lsSet(LS.installed, null); setInstallBtn(); });
+window.addEventListener('appinstalled', () => { installEvt = null; lsSet(LS.installed, '1'); setInstallBtn(); toast('Regen Sales installed — open it from your home screen'); });
+const canInstall = () => !isStandalone() && (!!installEvt || ((isIOS() || isAndroid()) && !lsGet(LS.installed)));
+function setInstallBtn() { $$('.instbtn').forEach(b => { b.style.display = canInstall() ? '' : 'none'; }); }
+async function installApp() {
+  if (installEvt) {
+    const e = installEvt; installEvt = null;
+    e.prompt();
+    try { const r = await e.userChoice; if (r.outcome !== 'accepted') installEvt = e; } catch (err) { }
+    setInstallBtn(); return;
+  }
+  const how = isIOS()
+    ? `<div class="howto"><b class="h">iPhone / iPad (Safari)</b><ol class="steps"><li>Tap <b>Share</b> ⬆ at the bottom.</li><li>Tap <b>Add to Home Screen</b> → <b>Add</b>.</li><li>Open Regen Sales from the new icon.</li></ol></div>`
+    : `<div class="howto"><b class="h">Android (Chrome)</b><ol class="steps"><li>Tap Chrome <b>⋮</b> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b> → <b>Install</b>.</li><li>Open Regen Sales from the new icon.</li></ol></div>`;
+  dialog(`<h3>Install Regen Sales</h3><p class="small" style="margin-top:0">Installing puts the app on your home screen and lets notifications show as “Regen Sales”.</p>${how}
+    <div class="row"><span class="sp"></span><button class="btn out" data-close>Close</button></div>`);
+}
+
+// ====== DASHBOARD ======
+function figures(list) {
+  const pipe = list.filter(isPipe), sum = (l, f) => l.reduce((a, d) => a + f(d), 0);
+  const t = today(), wk = addDays(t, 7);
+  return {
+    pipe, open: pipe.length, pipeline: sum(pipe, d => num(d.amount)), weighted: sum(pipe, weightedOf),
+    committed: list.filter(d => d.status === 'Committed'), hold: list.filter(d => d.status === 'On Hold'),
+    won: list.filter(d => d.status === 'Won'), lost: list.filter(d => d.status === 'Lost'),
+    overdue: list.filter(d => flagOf(d) === 'ACTION OVERDUE'),
+    week: list.filter(d => isLive(d) && d.nextDate && d.nextDate >= t && d.nextDate <= wk),
+    stale: list.filter(d => ['NOT UPDATED', 'NO NEXT ACTION', 'CLOSE DATE PASSED'].includes(flagOf(d))),
+    quality: list.filter(d => qualityOf(d) === 'UPDATE REQUIRED'),
+    sumAmt: l => sum(l, d => num(d.amount))
+  };
+}
+function bars(rows, o) {   // rows: [label, value, text, value2(light, behind), key]
+  o = o || {};
+  const max = Math.max(1, ...rows.map(r => Math.max(num(r[1]), num(r[3]))));
+  return `<div class="bars">${rows.map(r => `<div class="bar ${o.click ? 'click' : ''}" ${o.click ? `data-${o.click}="${esc(r[4] !== undefined ? r[4] : r[0])}"` : ''}><span class="nm" title="${esc(r[0])}">${esc(r[0])}</span>
+    <span class="tr">${r[3] !== undefined ? `<span class="fl lt" style="width:${(num(r[3]) / max * 100).toFixed(1)}%"></span>` : ''}<span class="fl ${o.cls || ''}" style="width:${(num(r[1]) / max * 100).toFixed(1)}%"></span></span>
+    <span class="vv">${esc(r[2] !== undefined ? r[2] : r[1])}</span></div>`).join('') || '<p class="small">No data yet</p>'}</div>`;
+}
+function groupBy(list, key, order) {
+  const m = {};
+  list.forEach(d => { const k = (typeof key === 'function' ? key(d) : d[key]) || '(not set)'; (m[k] = m[k] || []).push(d); });
+  const ks = (order || []).filter(k => m[k]).concat(Object.keys(m).filter(k => !(order || []).includes(k)));
+  return ks.map(k => [k, m[k]]);
+}
+function renderDash(v) {
+  const team = isLead() || isViewer();
+  if (S.dashExec && !sellers().some(n => eq(n, S.dashExec)) && !S.deals.some(d => eq(d.exec, S.dashExec))) S.dashExec = '';
+  const scopeName = team ? S.dashExec : '';
+  const list = team ? dealsOf(scopeName) : S.deals;
+  const F = figures(list), t = today();
+  const go = (chip, extra) => { S.tab = 'deals'; S.chip = chip; S.execF = team ? S.dashExec : ''; S.monthF = ''; S.q = ''; Object.assign(S, extra || {}); render(); window.scrollTo(0, 0); };
+  const names = team ? [...new Set(sellers().concat(S.deals.map(d => d.exec)).filter(Boolean))] : [];
+  const k = [
+    ['Pipeline (open + committed)', 'LKR ' + mn(F.pipeline), F.open + ' deal' + (F.open === 1 ? '' : 's'), 'nav', 'pipe'],
+    ['Weighted forecast', 'LKR ' + mn(F.weighted), 'amount × probability', 'grn', 'pipe'],
+    ['Committed', 'LKR ' + mn(F.sumAmt(F.committed)), F.committed.length + ' deal' + (F.committed.length === 1 ? '' : 's'), '', 'committed'],
+    ['Won', 'LKR ' + mn(F.sumAmt(F.won)), F.won.length + ' deal' + (F.won.length === 1 ? '' : 's'), 'grn', 'won'],
+    ['On hold', 'LKR ' + mn(F.sumAmt(F.hold)), F.hold.length + ' deal' + (F.hold.length === 1 ? '' : 's'), '', 'hold'],
+    ['Next action overdue', F.overdue.length, 'date has passed', F.overdue.length ? 'red' : '', 'overdue'],
+    ['Due in next 7 days', F.week.length, 'next actions', 'amb', 'week'],
+    ['Need an update', F.stale.length, 'not updated / no next action / close passed', F.stale.length ? 'amb' : '', 'stale'],
+    ['Update required', F.quality.length, 'missing amount, % or close date', F.quality.length ? 'amb' : '', 'quality']
+  ];
+  // forecast by month: overdue months, this month + 11, later, no month
+  const cur = t.slice(0, 7), months = [...Array(12)].map((_, i) => addMonths(cur, i));
+  const mrows = [];
+  const add = (label, l, key) => { if (l.length) { const w = l.reduce((a, d) => a + weightedOf(d), 0); mrows.push([label + ' · ' + l.length, w, mn(w) + ' / ' + mn(F.sumAmt(l)), F.sumAmt(l), key]); } };
+  add('Earlier (overdue)', F.pipe.filter(d => monthOf(d) && monthOf(d) < cur), 'past');
+  months.forEach(m => add(fmtMonth(m), F.pipe.filter(d => monthOf(d) === m), m));
+  add('Later', F.pipe.filter(d => monthOf(d) > months[11]), 'later');
+  add('No month', F.pipe.filter(d => !monthOf(d)), 'none');
+  const stages = groupBy(list.filter(isLive), 'stage', L('Sales Stage')).map(([s, l]) => [s, F.sumAmt(l), l.length + ' · ' + mn(F.sumAmt(l))]);
+  const prods = groupBy(F.pipe, 'product', L('Product / Solution')).map(([p, l]) => [p, F.sumAmt(l), mn(F.sumAmt(l)) + ' (' + l.length + ')']).sort((a, b) => b[1] - a[1]);
+  const cats = groupBy(F.pipe, 'category', L('Sales Category')).map(([p, l]) => [p, F.sumAmt(l), mn(F.sumAmt(l)) + ' (' + l.length + ')']).sort((a, b) => b[1] - a[1]);
+  const srcs = groupBy(list, 'source', L('Lead Source')).map(([p, l]) => [p, l.length, l.length + ' · won ' + l.filter(d => d.status === 'Won').length]).sort((a, b) => b[1] - a[1]);
+  const nxt = list.filter(d => isLive(d) && d.nextDate && d.nextDate <= addDays(t, 7)).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+  const teamTable = team && !scopeName ? (() => {
+    const rows = names.map(n => [n, figures(dealsOf(n))]).filter(([, f]) => f.open || f.hold.length || f.won.length || f.lost.length || f.overdue.length);
+    const z = (x, red) => `<td class="${!x ? 'z' : red ? 'r' : ''}">${x}</td>`;
+    const tot = figures(S.deals);
+    return `<div class="card sec"><h3>Team — tap a name for their dashboard</h3><div class="tblw"><table class="t">
+      <tr><th>Sales executive</th><th>Open</th><th>Pipeline</th><th>Weighted</th><th>Committed</th><th>Won</th><th>On hold</th><th>Overdue</th><th>To update</th><th>Update req.</th></tr>
+      ${rows.map(([n, f]) => `<tr class="click" data-ex="${esc(n)}"><td><b>${esc(n)}</b></td>${z(f.open)}<td>${mn(f.pipeline)}</td><td>${mn(f.weighted)}</td><td>${mn(f.sumAmt(f.committed))}</td><td>${mn(f.sumAmt(f.won))}</td>${z(f.hold.length)}${z(f.overdue.length, 1)}${z(f.stale.length, 1)}${z(f.quality.length)}</tr>`).join('') || '<tr><td colspan="10" class="z">No deals yet</td></tr>'}
+      <tr class="tot"><td>Team</td><td>${tot.open}</td><td>${mn(tot.pipeline)}</td><td>${mn(tot.weighted)}</td><td>${mn(tot.sumAmt(tot.committed))}</td><td>${mn(tot.sumAmt(tot.won))}</td><td>${tot.hold.length}</td><td>${tot.overdue.length}</td><td>${tot.stale.length}</td><td>${tot.quality.length}</td></tr>
+    </table></div><p class="small" style="margin:6px 0 0">Amounts in LKR millions. Pipeline and weighted = Open + Committed deals.</p></div>`;
+  })() : '';
+  v.innerHTML = `
+    ${team ? `<div class="chips">${[['', 'Whole team']].concat(names.map(n => [n, n])).map(([kk, l]) => `<button class="chip ${eq(S.dashExec, kk) || (!kk && !S.dashExec) ? 'on' : ''}" data-dx="${esc(kk)}">${esc(l)}<span class="c">${dealsOf(kk).filter(isLive).length}</span></button>`).join('')}</div>` : ''}
+    <h2>${team ? (scopeName ? esc(scopeName) + ' — dashboard' : 'Sales team dashboard') : 'My sales dashboard'} <span class="small" style="font-weight:400">· ${esc(fmtDay(t))}</span></h2>
+    <div class="kpis">${k.map(([l, val, s, c, chip]) => `<div class="kpi ${c}" data-k="${chip}"><div class="v">${esc(val)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>
+    ${teamTable}
+    <div class="card sec"><h3>Forecast by month — open + committed deals</h3><div class="legend"><span><i style="background:var(--navy2)"></i>Weighted</span><span><i style="background:#b2c3e8"></i>Full amount</span><span>· month · deals — weighted / full (LKR)</span></div>
+      ${bars(mrows, { click: 'mo' })}<p class="small" style="margin:8px 0 0">Uses each deal's Forecast Month (or its expected close). Tap a month to see its deals.</p></div>
+    <div class="dgrid">
+      <div class="card"><h3>Next actions — overdue &amp; next 7 days</h3>
+        ${nxt.slice(0, 14).map(d => `<div class="nx" data-id="${esc(d.id)}"><span class="d ${d.nextDate < t ? 'od' : ''}">${esc(fmtDay(d.nextDate, 1))}</span><span class="w"><b>${esc(d.customer)}</b><small>${esc(d.nextAction || 'No action written')}${team && !scopeName ? ' · ' + esc(d.exec) : ''}</small></span></div>`).join('') || '<p class="small">Nothing due. 👍</p>'}
+        <div class="row" style="margin-top:8px">${F.overdue.length ? `<button class="btn out sm" data-k="overdue">All overdue (${F.overdue.length})</button>` : ''}${F.week.length ? `<button class="btn out sm" data-k="week">Due in 7 days (${F.week.length})</button>` : ''}</div></div>
+      <div class="card"><h3>Live deals by stage</h3>${bars(stages, { click: 'st' })}<p class="small" style="margin:8px 0 0">Open, Committed and On Hold · count · LKR</p></div>
+      <div class="card"><h3>Pipeline by product / solution</h3>${bars(prods, { cls: 'g' })}</div>
+      <div class="card"><h3>Pipeline by sales category</h3>${bars(cats, { cls: 'g' })}</div>
+      <div class="card"><h3>Where inquiries come from</h3>${bars(srcs)}<p class="small" style="margin:8px 0 0">All deals by lead source. Fill “Lead source” on each deal to make this useful.</p></div>
+    </div>`;
+  $$('[data-dx]', v).forEach(b => b.onclick = () => { S.dashExec = b.dataset.dx; renderDash(v); });
+  $$('[data-ex]', v).forEach(r => r.onclick = () => { S.dashExec = r.dataset.ex; renderDash(v); window.scrollTo(0, 0); });
+  $$('[data-k]', v).forEach(b => b.onclick = () => go(b.dataset.k));
+  $$('[data-mo]', v).forEach(b => b.onclick = () => go('pipe', { monthF: b.dataset.mo }));
+  $$('[data-st]', v).forEach(b => b.onclick = () => go('live', { q: b.dataset.st === '(not set)' ? '' : b.dataset.st }));
+  $$('.nx[data-id]', v).forEach(r => r.onclick = () => openDeal(r.dataset.id));
+}
+
+// ====== DEALS LIST ======
+const CHIPS = [
+  ['attention', 'Needs attention', needsAttention, true],
+  ['overdue', 'Action overdue', d => flagOf(d) === 'ACTION OVERDUE', true],
+  ['week', 'Due in 7 days', d => isLive(d) && !!d.nextDate && d.nextDate >= today() && d.nextDate <= addDays(today(), 7)],
+  ['pipe', 'Pipeline', isPipe],
+  ['open', 'Open', d => d.status === 'Open'],
+  ['committed', 'Committed', d => d.status === 'Committed'],
+  ['hold', 'On Hold', d => d.status === 'On Hold'],
+  ['won', 'Won', d => d.status === 'Won'],
+  ['lost', 'Lost', d => d.status === 'Lost'],
+  ['all', 'All', () => true]
+];
+const HIDDEN_CHIPS = { live: ['Live deals', isLive], stale: ['Need an update', d => ['NOT UPDATED', 'NO NEXT ACTION', 'CLOSE DATE PASSED'].includes(flagOf(d))], quality: ['Update required', d => qualityOf(d) === 'UPDATE REQUIRED'] };
+function chipFn(k) { const c = CHIPS.find(x => x[0] === k); return c ? c[2] : HIDDEN_CHIPS[k] ? HIDDEN_CHIPS[k][1] : () => true; }
+function monthMatch(d) {
+  const m = S.monthF; if (!m) return true;
+  const dm = monthOf(d), cur = today().slice(0, 7);
+  if (m === 'past') return !!dm && dm < cur;
+  if (m === 'later') return dm > addMonths(cur, 11);
+  if (m === 'none') return !dm;
+  return dm === m;
+}
+const monthLabel = m => ({ past: 'Earlier (overdue)', later: 'Later', none: 'No month' })[m] || fmtMonth(m);
+function baseRows() {   // everything except the chip
+  const q = S.q.trim().toLowerCase();
+  return S.deals.filter(d => (!S.execF || eq(d.exec, S.execF)) && (!S.prodF || d.product === S.prodF) && monthMatch(d) &&
+    (!q || [d.id, d.customer, d.exec, d.product, d.stage, d.contact, d.mobile, d.location, d.nextAction, d.quoteNo, d.hotlineRef, d.notes].some(x => String(x || '').toLowerCase().includes(q))));
+}
+function sorted(rows) {
+  const s = S.sort, by = {
+    urgent: (a, b) => FLAG_RANK[flagOf(a)] - FLAG_RANK[flagOf(b)] || String(a.nextDate || '9').localeCompare(String(b.nextDate || '9')) || num(b.amount) - num(a.amount),
+    amount: (a, b) => num(b.amount) - num(a.amount),
+    weighted: (a, b) => weightedOf(b) - weightedOf(a),
+    close: (a, b) => String(monthOf(a) || '9').localeCompare(String(monthOf(b) || '9')) || String(a.closeDate || '9').localeCompare(String(b.closeDate || '9')),
+    updated: (a, b) => String(a.lastUpdate || '').localeCompare(String(b.lastUpdate || '')),
+    newest: (a, b) => String(b.id).localeCompare(String(a.id))
+  }[s] || (() => 0);
+  return rows.slice().sort(by);
+}
+function renderDeals(v) {
+  const team = isLead() || isViewer();
+  const base = baseRows();
+  const known = CHIPS.some(c => c[0] === S.chip) || HIDDEN_CHIPS[S.chip];
+  if (!known) S.chip = 'attention';
+  const rows = sorted(base.filter(chipFn(S.chip)));
+  const total = rows.reduce((a, d) => a + num(d.amount), 0), wtd = rows.filter(isPipe).reduce((a, d) => a + weightedOf(d), 0);
+  v.innerHTML = `
+    <div class="tools">
+      <input class="in" id="q" type="search" placeholder="Search customer, ID, contact, action…" value="${esc(S.q)}">
+      ${team ? `<select class="in" id="ef"><option value="">All sales executives</option>${[...new Set(sellers().concat(S.deals.map(d => d.exec)).filter(Boolean))].map(n => `<option ${eq(n, S.execF) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}
+      <select class="in" id="pf"><option value="">All products</option>${opts([...new Set(L('Product / Solution').concat(S.deals.map(d => d.product)).filter(Boolean))], S.prodF)}</select>
+      <select class="in" id="so">${[['urgent', 'Sort: needs action first'], ['amount', 'Sort: biggest amount'], ['weighted', 'Sort: biggest weighted'], ['close', 'Sort: closing soonest'], ['updated', 'Sort: oldest update'], ['newest', 'Sort: newest']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    </div>
+    <div class="chips">${CHIPS.map(([k, l, f, w]) => { const n = base.filter(f).length; return `<button class="chip ${S.chip === k ? 'on' : ''} ${w && n ? 'warn' : ''}" data-c="${k}">${l}<span class="c">${n}</span></button>`; }).join('')}
+      ${HIDDEN_CHIPS[S.chip] ? `<button class="chip on" data-c="${S.chip}">${HIDDEN_CHIPS[S.chip][0]}<span class="c">${rows.length}</span></button>` : ''}</div>
+    ${S.monthF ? `<span class="ownchip">Forecast month: ${esc(monthLabel(S.monthF))} <button id="mx" aria-label="Clear month">✕</button></span>` : ''}${S.execF && team ? `<span class="ownchip">${esc(S.execF)} <button id="ex" aria-label="Clear">✕</button></span>` : ''}
+    <div class="row" style="margin-bottom:10px"><span class="small"><b>${rows.length}</b> deal${rows.length === 1 ? '' : 's'} · LKR ${mn(total)}${wtd ? ' · weighted ' + mn(wtd) : ''}</span><span class="sp"></span>
+      <button class="btn out sm" id="xl">⬇ Excel</button>${isViewer() ? '' : '<button class="btn pri sm" id="nw">＋ New inquiry</button>'}</div>
+    <div class="list">${rows.map(dealCard).join('') || `<div class="card empty">${S.chip === 'attention' ? 'Nothing needs attention. 👍' : 'No deals here.'}</div>`}</div>`;
+  const q = $('#q', v);
+  q.oninput = () => { S.q = q.value; clearTimeout(q.t); q.t = setTimeout(() => { const p = q.selectionStart; renderDeals(v); const n = $('#q', v); n.focus(); n.setSelectionRange(p, p); }, 250); };
+  if ($('#ef', v)) $('#ef', v).onchange = e => { S.execF = e.target.value; renderDeals(v); };
+  $('#pf', v).onchange = e => { S.prodF = e.target.value; renderDeals(v); };
+  $('#so', v).onchange = e => { S.sort = e.target.value; renderDeals(v); };
+  $$('[data-c]', v).forEach(b => b.onclick = () => { S.chip = b.dataset.c; renderDeals(v); });
+  if ($('#mx', v)) $('#mx', v).onclick = () => { S.monthF = ''; renderDeals(v); };
+  if ($('#ex', v)) $('#ex', v).onclick = () => { S.execF = ''; renderDeals(v); };
+  $('#xl', v).onclick = () => downloadExcel(rows, (S.execF ? S.execF + ' — ' : '') + (CHIPS.find(c => c[0] === S.chip) || HIDDEN_CHIPS[S.chip] && [0, HIDDEN_CHIPS[S.chip][0]] || [0, 'Deals'])[1]);
+  if ($('#nw', v)) $('#nw', v).onclick = () => { S.tab = 'new'; render(); };
+  $$('.deal', v).forEach(c => c.onclick = () => openDeal(c.dataset.id));
+}
+function dealCard(d) {
+  const f = flagOf(d), qy = qualityOf(d), t = today();
+  const k = d.status === 'Won' ? 'k-won' : d.status === 'Lost' ? '' : f === 'ACTION OVERDUE' || f === 'CLOSE DATE PASSED' ? 'k-red' : ATTN.includes(f) || qy === 'UPDATE REQUIRED' ? 'k-amb' : d.status === 'On Hold' ? 'k-hold' : 'k-ok';
+  let when = '';
+  if (isLive(d) && d.nextDate) {
+    const n = dayDiff(d.nextDate, t);
+    when = n < 0 ? `<span class="od">${esc(fmtDay(d.nextDate, 1))} · ${-n} d late</span>` : n === 0 ? '<b>today</b>' : esc(fmtDay(d.nextDate, 1));
+  } else if (!isLive(d)) when = d.closedDate ? esc(d.status + ' ' + fmtDay(d.closedDate, 1)) : '';
+  return `<div class="deal ${k}" data-id="${esc(d.id)}">
+    <div class="t"><span class="ref">${esc(d.id)}</span><span class="pill ${statCls(d.status)}">${esc(d.status)}</span>${f && f !== 'ON TRACK' && f !== 'ON HOLD' ? `<span class="pill ${flagCls(f)}">${esc(f)}</span>` : ''}${qy === 'UPDATE REQUIRED' ? '<span class="pill g-amb" title="Missing amount, probability or expected close">UPDATE REQUIRED</span>' : ''}<span class="sp"></span>${isLead() || isViewer() ? `<span>👤 ${esc(d.exec)}</span>` : ''}</div>
+    <div class="cu">${esc(d.customer)}</div>
+    <div class="m">${esc(d.product || 'Product not set')}${d.kw ? ' · ' + esc(Number(d.kw).toLocaleString('en-US')) + ' kW' : ''} · ${esc(d.stage)}</div>
+    <div class="m"><b>${num(d.amount) > 0 ? 'LKR ' + mn(d.amount) : '<span class="od" style="font-weight:600">No amount</span>'}</b>${d.prob !== '' ? ' · ' + esc(d.prob) + '%' : ''}${weightedOf(d) && isPipe(d) ? ' · wtd ' + mn(weightedOf(d)) : ''}${monthOf(d) ? ' · close ' + esc(fmtMonth(monthOf(d))) : ''}</div>
+    ${isLive(d) || d.nextAction ? `<div class="b"><span class="na">➜ ${esc(d.nextAction || 'No next action')}</span><span>${when}</span></div>` : ''}
+  </div>`;
+}
+
+// ====== DEAL DETAIL ======
+async function openDeal(id) {
+  const d = dealById(id);
+  if (!d) return toast('Deal not found — it may belong to someone else', true);
+  closeDeal(true);
+  S.openId = id;
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  const ov = document.createElement('div');
+  ov.className = 'ov'; ov.id = 'dov';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(d.customer)}"></div>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow = 'hidden';
+  ov.addEventListener('click', e => { if (e.target === ov) closeDeal(); });
+  drawDeal(d);
+  try { const log = await call('log', { id }); if (S.openId === id && $('#hist')) $('#hist').innerHTML = histHtml(log); } catch (e) { if ($('#hist')) $('#hist').innerHTML = `<p class="small">${esc(e.message)}</p>`; }
+}
+function closeDeal(keepHash) {
+  const ov = $('#dov'); if (ov) ov.remove();
+  document.body.style.overflow = '';
+  S.openId = null;
+  if (!keepHash && /^#OPP-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  if (!keepHash) renderView();
+}
+function histHtml(log) {
+  return log.length ? `<ul class="tl">${log.map(l => `<li><div class="w">${esc(fmt(l.time, true))} · ${esc(l.by)}</div><div class="a">${esc(l.action)}</div>${l.detail ? `<div class="x">${esc(l.detail)}</div>` : ''}</li>`).join('')}</ul>` : '<p class="small">No history yet.</p>';
+}
+function drawDeal(d) {
+  const sh = $('#dov .sheet'); if (!sh) return;
+  const ed = canEdit(d), f = flagOf(d), qy = qualityOf(d), mob = waNum(d.mobile);
+  const row = (l, val) => val !== '' && val !== undefined && val !== null ? `<dt>${esc(l)}</dt><dd>${esc(val)}</dd>` : '';
+  sh.innerHTML = `
+    <div class="shead"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0">
+      <div class="ref">${esc(d.id)} · ${esc(d.exec)}</div><div class="cu">${esc(d.customer)}</div>
+      <small>${esc(d.product || '')}${d.kw ? ' · ' + esc(d.kw) + ' kW' : ''}${d.location ? ' · ' + esc(d.location) : ''}</small></div>
+      <button class="ibtn" id="dcl" aria-label="Close">✕</button></div></div>
+    <div class="sbody">
+      <div class="row" style="margin-bottom:10px"><span class="pill ${statCls(d.status)}">${esc(d.status)}</span><span class="pill">${esc(d.stage)}</span>${f ? `<span class="pill ${flagCls(f)}">${esc(f)}</span>` : ''}${qy ? `<span class="pill ${qy === 'UPDATE REQUIRED' ? 'g-amb' : 'g-grn'}">${esc(qy)}</span>` : ''}</div>
+      <div class="money">
+        <div><span>Forecast amount</span><b>${num(d.amount) > 0 ? 'LKR ' + mn(d.amount) : '—'}</b></div>
+        <div><span>Probability</span><b>${d.prob !== '' ? esc(d.prob) + '%' : '—'}</b></div>
+        <div><span>Weighted</span><b>${weightedOf(d) ? 'LKR ' + mn(weightedOf(d)) : '—'}</b></div>
+        <div><span>Expected close</span><b>${d.closeDate ? esc(fmtDay(d.closeDate)) : '—'}</b></div>
+        <div><span>Last update</span><b>${d.lastUpdate ? esc(rel(d.lastUpdate)) : '—'}</b></div>
+      </div>
+      ${mob || d.email ? `<div class="row" style="margin-bottom:12px">${mob ? `<a class="btn out sm" href="tel:+${mob}">📞 Call ${esc(d.contact || '')}</a><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(mob, ''))}">WhatsApp</a>` : ''}${d.email ? `<a class="btn out sm" href="mailto:${esc(d.email)}">✉ Email</a>` : ''}</div>` : ''}
+      ${ed ? quickHtml(d) : `<div class="card sec"><h3>Add a comment</h3><textarea class="in" id="cm" placeholder="Your comment for ${esc(d.exec)}…"></textarea>
+        <div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn pri" id="csave">Add comment</button></div></div>`}
+      <div class="card sec"><h3>Details</h3><dl class="dl">
+        ${row('Opportunity ID', d.id)}${row('Quotation No.', d.quoteNo)}${row('Sales executive', d.exec)}${row('Product / solution', d.product)}${row('Sales category', d.category)}
+        ${row('Capacity', d.kw ? Number(d.kw).toLocaleString('en-US') + ' kW' : '')}${row('Forecast amount', lkr(d.amount))}${row('Weighted forecast', weightedOf(d) ? lkr(weightedOf(d)) : '')}
+        ${row('Sales stage', d.stage)}${row('Probability', d.prob !== '' ? d.prob + '%' : '')}${row('Status', d.status)}${row('Lost / hold reason', d.lostReason)}
+        ${row('Expected close', fmtDay(d.closeDate))}${row('Forecast month', fmtMonth(d.fMonth))}${row('Won / lost date', fmtDay(d.closedDate))}
+        ${row('Next action', d.nextAction)}${row('Next action date', fmtDay(d.nextDate))}
+        ${row('Financial ability', d.finance)}${row('Grid availability', d.grid)}${row('Electricity account', d.elecAcc)}${row('Roof suitability', d.roof)}${row('Prospect', d.prospect)}
+        ${row('Contact person', d.contact)}${row('Mobile', d.mobile)}${row('Email', d.email)}${row('Location / site', d.location)}${row('Lead source', d.source)}${row('Inquiry date', fmtDay(d.inquiryDate))}${row('Hotline ref', d.hotlineRef)}
+        ${row('Remarks', d.notes)}${row('Last update', d.lastUpdate ? fmt(d.lastUpdate, true) + (d.updatedBy ? ' · ' + d.updatedBy : '') : '')}${row('Created', d.createdAt ? fmt(d.createdAt, true) + (d.createdBy ? ' · ' + d.createdBy : '') : '')}${row('Imported from', d.sourceRef)}
+      </dl>${ed ? '<button class="btn out sm" id="edall" style="margin-top:10px">✏ Edit all details</button>' : ''}</div>
+      <div class="card sec"><h3>History</h3><div id="hist"><p class="small">Loading…</p></div></div>
+      ${isLead() ? `<div class="row"><span class="sp"></span><button class="btn red sm" id="del">🗑 Delete deal</button></div>` : ''}
+    </div>`;
+  $('#dcl', sh).onclick = () => closeDeal();
+  if (ed) wireQuick(sh, d);
+  else $('#csave', sh).onclick = async () => {
+    const c = $('#cm', sh).value.trim(); if (!c) return toast('Write a comment first', true);
+    try { const r = await act(() => call('update', { id: d.id, changes: {}, comment: c }), 'Comment added'); mergeDeal(r.deal); refreshOpen(r.deal); } catch (e) { }
+  };
+  if ($('#edall', sh)) $('#edall', sh).onclick = () => { const b = $('.sbody', sh); b.innerHTML = '<div id="frm"></div>'; dealForm($('#frm', b), d); sh.scrollTop = 0; };
+  if ($('#del', sh)) $('#del', sh).onclick = async e => {
+    if (!confirmInline(e.target, 'Tap again to delete ' + d.id)) return;
+    try { await act(() => call('remove', { id: d.id }), d.id + ' deleted'); S.deals = S.deals.filter(x => x.id !== d.id); closeDeal(); } catch (err) { }
+  };
+}
+async function refreshOpen(deal) {
+  drawDeal(deal);
+  try { const log = await call('log', { id: deal.id }); if (S.openId === deal.id && $('#hist')) $('#hist').innerHTML = histHtml(log); } catch (e) { }
+}
+function quickHtml(d) {
+  const lostish = d.status === 'Lost' || d.status === 'On Hold';
+  return `<form class="card sec" id="qf"><h3>Weekly update</h3>
+    <div class="grid">
+      <label class="f">Sales stage<select name="stage">${opts(L('Sales Stage'), d.stage)}</select></label>
+      <label class="f">Probability %<input name="prob" type="number" min="0" max="100" step="5" inputmode="numeric" value="${esc(d.prob)}"></label>
+      <label class="f">Status<select name="status">${opts(L('Status'), d.status)}</select></label>
+      <label class="f">Forecast amount (LKR)<input name="amount" type="number" min="0" step="1000" inputmode="numeric" value="${esc(d.amount)}"></label>
+      <label class="f">Expected close<input name="closeDate" type="date" value="${esc(d.closeDate)}"></label>
+      <label class="f">Next action date<input name="nextDate" type="date" value="${esc(d.nextDate)}"></label>
+      <label class="f full">Next action<input name="nextAction" value="${esc(d.nextAction)}" placeholder="e.g. Follow-up call on revised BOQ"></label>
+      <label class="f full" id="lrw" style="display:${lostish ? '' : 'none'}">Lost / hold reason<select name="lostReason">${opts(L('Lost / Hold Reason'), d.lostReason, '—')}</select></label>
+      ${isLead() ? `<label class="f full">Sales executive<select name="exec">${opts(sellers(), d.exec)}</select><span class="hint">Move the deal to another person (they are notified).</span></label>` : ''}
+      <label class="f full">Comment<textarea name="comment" placeholder="What happened since the last update?"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn out" id="rev" title="Nothing changed — confirm the deal is still current">✓ Reviewed, no change</button><span class="sp"></span><button class="btn pri">Save update</button></div>
+  </form>`;
+}
+/** Stage → probability and status suggestions (used by the quick update and the full form). */
+function wireStage(form) {
+  const st = form.elements.stage, pr = form.elements.prob, ss = form.elements.status;
+  const lr = () => { const w = form.querySelector('#lrw'); if (w) w.style.display = ['Lost', 'On Hold'].includes(ss.value) ? '' : 'none'; };
+  st.onchange = () => {
+    const p = (S.lists.probs || {})[st.value];
+    if (p !== undefined && p !== '' && p !== null) pr.value = p;
+    const i = L('Sales Stage').indexOf(st.value), po = L('Sales Stage').indexOf('PO Received');
+    if (st.value === 'Lost') ss.value = 'Lost';
+    else if (st.value === 'On Hold') ss.value = 'On Hold';
+    else if (po >= 0 && i >= po && PIPE.includes(ss.value)) ss.value = 'Won';
+    else if (DONE.includes(ss.value) || ss.value === 'On Hold') ss.value = 'Open';
+    lr();
+  };
+  ss.onchange = lr;
+  const cd = form.elements.closeDate, fm = form.elements.fMonth;
+  if (cd && fm) cd.onchange = () => { if (cd.value) fm.value = cd.value.slice(0, 7); };
+}
+function formChanges(form, d, keys) {
+  const ch = {};
+  keys.forEach(k => {
+    const el = form.elements[k]; if (!el) return;
+    const nv = el.value.trim(), ov = d[k] === undefined || d[k] === null ? '' : String(d[k]);
+    if (el.type === 'number' ? (nv === '' ? ov !== '' : Number(nv) !== Number(ov) || ov === '') : nv !== ov) ch[k] = nv;
+  });
+  return ch;
+}
+function wireQuick(sh, d) {
+  const form = $('#qf', sh);
+  wireStage(form);
+  const keys = ['stage', 'prob', 'status', 'amount', 'closeDate', 'nextDate', 'nextAction', 'lostReason', 'exec'];
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const ch = formChanges(form, d, keys), comment = form.elements.comment.value.trim();
+    if (ch.closeDate && (!d.fMonth || d.fMonth === String(d.closeDate || '').slice(0, 7))) ch.fMonth = ch.closeDate.slice(0, 7);   // keep Forecast Month with the close date
+    if (ch.status === 'Lost' && !form.elements.lostReason.value) return toast('Choose the lost reason', true);
+    if (!Object.keys(ch).length && !comment) return toast('Nothing changed — use “Reviewed, no change” if the deal is still current', true);
+    if (isPipe({ status: ch.status || d.status }) && !(form.elements.nextDate.value)) return toast('Give the next action date', true);
+    try { const r = await act(() => call('update', { id: d.id, changes: ch, comment }), 'Saved'); mergeDeal(r.deal); if (r.deal.exec && !canEdit(r.deal) && !isLead()) { S.deals = S.deals.filter(x => x.id !== d.id); closeDeal(); return; } refreshOpen(r.deal); } catch (e) { }
+  };
+  $('#rev', sh).onclick = async () => {
+    const comment = form.elements.comment.value.trim();
+    try { const r = await act(() => call('update', { id: d.id, changes: {}, comment, reviewed: true }), 'Marked as reviewed'); mergeDeal(r.deal); refreshOpen(r.deal); } catch (e) { }
+  };
+}
+
+// ====== NEW / EDIT FORM ======
+function normName(s) { return String(s || '').toLowerCase().replace(/\(pvt\)|pvt|ltd|limited|plc|\(|\)|\.|,|&|-|mr|mrs|ms|dr/g, ' ').replace(/\s+/g, ' ').trim(); }
+function similarDeals(name, selfId) {
+  const n = normName(name); if (n.length < 3) return [];
+  const pool = S.deals.map(d => ({ id: d.id, customer: d.customer, exec: d.exec, status: d.status })).concat(S.others || []);
+  return pool.filter(d => d.id !== selfId).filter(d => { const m = normName(d.customer); return m && (m.includes(n) || n.includes(m) || m.split(' ')[0] === n.split(' ')[0] && n.split(' ')[0].length >= 4); }).slice(0, 6);
+}
+function dealForm(box, d) {
+  const isNew = !d;
+  d = d || { status: 'Open', stage: '', exec: S.me.name, inquiryDate: today(), source: '' };
+  const q = (k, l) => `<label class="f">${l}<select name="${k}">${opts(L('Qualification'), d[k], '—')}</select></label>`;
+  box.innerHTML = `<form id="df">
+    ${isNew ? '<h2>New inquiry / deal</h2>' : `<div class="row" style="margin-bottom:8px"><h2 style="margin:0">Edit ${esc(d.id)}</h2><span class="sp"></span><button type="button" class="btn out sm" id="fcancel">Cancel</button></div>`}
+    <div class="card sec"><h3><span class="n">1</span>Customer</h3><div class="grid">
+      <label class="f full">Customer / opportunity name <span class="req">*</span><input name="customer" required value="${esc(d.customer)}" placeholder="Company or person" autocomplete="off"><span id="dup"></span></label>
+      <label class="f">Contact person<input name="contact" value="${esc(d.contact)}"></label>
+      <label class="f">Mobile<input name="mobile" type="tel" inputmode="tel" value="${esc(d.mobile)}" placeholder="07X XXX XXXX"></label>
+      <label class="f">Email<input name="email" type="email" value="${esc(d.email)}"></label>
+      <label class="f">Location / site<input name="location" value="${esc(d.location)}"></label>
+      <label class="f">Lead source<select name="source">${opts(L('Lead Source'), d.source, '—')}</select></label>
+      <label class="f">Inquiry date<input name="inquiryDate" type="date" value="${esc(d.inquiryDate)}"></label>
+      <label class="f">Hotline ref<input name="hotlineRef" value="${esc(d.hotlineRef)}" placeholder="RR-SAL-2026-0001 (if from Regen360°)"></label>
+    </div></div>
+    <div class="card sec"><h3><span class="n">2</span>Deal</h3><div class="grid">
+      ${isLead() ? `<label class="f">Sales executive <span class="req">*</span><select name="exec">${opts(sellers(), d.exec)}</select></label>` : `<label class="f">Sales executive<input value="${esc(d.exec)}" readonly></label>`}
+      <label class="f">Product / solution <span class="req">*</span><select name="product" required>${opts(L('Product / Solution'), d.product, 'Choose…')}</select></label>
+      <label class="f">Sales category<select name="category">${opts(L('Sales Category'), d.category, '—')}</select></label>
+      <label class="f">Capacity (kW)<input name="kw" type="number" min="0" step="any" inputmode="decimal" value="${esc(d.kw)}"></label>
+      <label class="f">Forecast amount (LKR)<input name="amount" type="number" min="0" step="1000" inputmode="numeric" value="${esc(d.amount)}"><span class="hint" id="amtw"></span></label>
+      <label class="f">Quotation No.<input name="quoteNo" value="${esc(d.quoteNo)}"></label>
+    </div></div>
+    <div class="card sec"><h3><span class="n">3</span>Stage &amp; forecast</h3><div class="grid">
+      <label class="f">Sales stage <span class="req">*</span><select name="stage" required>${opts(L('Sales Stage'), d.stage, 'Choose…')}</select></label>
+      <label class="f">Probability %<input name="prob" type="number" min="0" max="100" step="5" inputmode="numeric" value="${esc(d.prob)}"><span class="hint">Filled from the stage — change it if you know better.</span></label>
+      <label class="f">Status <span class="req">*</span><select name="status">${opts(L('Status'), d.status)}</select></label>
+      <label class="f">Expected close<input name="closeDate" type="date" value="${esc(d.closeDate)}"></label>
+      <label class="f">Forecast month<input name="fMonth" type="month" value="${esc(d.fMonth)}" placeholder="yyyy-mm"><span class="hint">Month the order is expected. Follows the close date.</span></label>
+      <label class="f" id="lrw" style="display:${['Lost', 'On Hold'].includes(d.status) ? '' : 'none'}">Lost / hold reason<select name="lostReason">${opts(L('Lost / Hold Reason'), d.lostReason, '—')}</select></label>
+    </div></div>
+    <div class="card sec"><h3><span class="n">4</span>Qualification</h3><div class="qual">
+      ${q('finance', 'Financial ability')}${q('grid', 'Grid availability')}${q('elecAcc', 'Electricity account')}${q('roof', 'Roof suitability')}${q('prospect', 'Prospect (yes / no)')}
+    </div></div>
+    <div class="card sec"><h3><span class="n">5</span>Next step</h3><div class="grid">
+      <label class="f full">Next action<input name="nextAction" value="${esc(d.nextAction)}" placeholder="e.g. Site visit, send proposal, follow-up call"></label>
+      <label class="f">Next action date<input name="nextDate" type="date" value="${esc(d.nextDate)}"></label>
+      <label class="f full">Remarks<textarea name="notes">${esc(d.notes)}</textarea></label>
+      ${isNew ? '' : '<label class="f full">Comment for the history (optional)<textarea name="comment"></textarea></label>'}
+    </div></div>
+    <div class="row"><span class="sp"></span>${isNew ? '' : '<button type="button" class="btn out" id="fcancel2">Cancel</button>'}<button class="btn pri">${isNew ? 'Save inquiry' : 'Save changes'}</button></div>
+  </form>`;
+  const form = $('#df', box);
+  wireStage(form);
+  const cu = form.elements.customer, dup = $('#dup', form);
+  const check = () => {
+    const s = similarDeals(cu.value, d.id);
+    dup.innerHTML = s.length ? `<div class="warnbox">Already in the tracker? ${s.map(x => `<br>• ${esc(x.id)} <b>${esc(x.customer)}</b> — ${esc(x.exec)} (${esc(x.status)})`).join('')}</div>` : '';
+  };
+  cu.addEventListener('input', () => { clearTimeout(cu.t); cu.t = setTimeout(check, 300); });
+  const am = form.elements.amount;
+  am.addEventListener('input', () => { $('#amtw', form).textContent = am.value ? lkr(am.value) + ' (' + mn(am.value) + ')' : ''; });
+  if (am.value) am.dispatchEvent(new Event('input'));
+  const cancel = () => { drawDeal(dealById(d.id) || d); refreshOpen(dealById(d.id) || d); };
+  if ($('#fcancel', form)) $('#fcancel', form).onclick = cancel;
+  if ($('#fcancel2', form)) $('#fcancel2', form).onclick = cancel;
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const keys = ['customer', 'contact', 'mobile', 'email', 'location', 'source', 'inquiryDate', 'hotlineRef', 'exec', 'product', 'category', 'kw', 'amount', 'quoteNo',
+      'stage', 'prob', 'status', 'closeDate', 'fMonth', 'lostReason', 'finance', 'grid', 'elecAcc', 'roof', 'prospect', 'nextAction', 'nextDate', 'notes'];
+    if (form.elements.status.value === 'Lost' && !form.elements.lostReason.value) return toast('Choose the lost reason', true);
+    if (isNew) {
+      const deal = {}; keys.forEach(k => { if (form.elements[k]) deal[k] = form.elements[k].value.trim(); });
+      try {
+        const r = await act(() => call('create', { deal }), 'Saved');
+        mergeDeal(r.deal); S.tab = 'deals'; S.chip = 'all'; S.q = ''; S.monthF = ''; render(); openDeal(r.deal.id);
+      } catch (e) { }
+    } else {
+      const ch = formChanges(form, d, keys), comment = form.elements.comment.value.trim();
+      if (!Object.keys(ch).length && !comment) return toast('Nothing changed', true);
+      try { const r = await act(() => call('update', { id: d.id, changes: ch, comment }), 'Saved'); mergeDeal(r.deal); refreshOpen(r.deal); } catch (e) { }
+    }
+  };
+}
+function renderNew(v) {
+  if (isViewer()) { S.tab = 'dash'; return render(); }
+  v.innerHTML = '<div id="frm" style="max-width:860px;margin:0 auto"></div>';
+  dealForm($('#frm', v), null);
+}
+
+// ====== TEAM (Sales Lead) ======
+async function loadTeamList() {
+  try { S.teamList = await call('staffList'); } catch (e) { toast(e.message, true); }
+}
+function renderTeam(v) {
+  if (!isLead()) { S.tab = 'dash'; return render(); }
+  const all = S.teamList || S.staff.map(x => Object.assign({ active: true }, x));
+  const list = all.slice().sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name));
+  v.innerHTML = `<div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">Sales team</h3><span class="sp"></span><button class="btn pri sm" id="add">＋ Add member</button></div>
+    <p class="small" style="margin-top:0">Sales Executives see and update their own deals. The Sales Lead sees and controls everyone's. Management sees everything but can only comment.</p>
+    <div class="mrow h"><span>Member</span><span class="n">Open</span><span class="n hid">All deals</span><span class="n">Overdue</span><span></span></div>
+    ${list.map(m => { const f = figures(dealsOf(m.name)); return `<div class="mrow ${m.active ? '' : 'off'}">
+      <span class="nm"><b>${esc(m.name)}</b><small>${esc(m.roleLabel)}${m.active ? '' : ' · switched off'}${m.email ? ' · ' + esc(m.email) : ''}</small></span>
+      <span class="n">${f.open}</span><span class="n hid">${dealsOf(m.name).length}</span><span class="n ${f.overdue.length ? 'od' : ''}">${f.overdue.length}</span>
+      <span>${m.canEdit !== false && m.name !== S.me.name ? `<button class="btn out sm" data-edit="${esc(m.name)}">Edit</button>` : ''}</span></div>`; }).join('')}
+  </div>`;
+  $('#add', v).onclick = () => memberDialog(null);
+  $$('[data-edit]', v).forEach(b => b.onclick = () => memberDialog(list.find(m => m.name === b.dataset.edit)));
+  if (!S.teamList) loadTeamList().then(() => { if (S.tab === 'team' && S.teamList) renderTeam(v); });
+}
+function memberDialog(m) {
+  const isNew = !m;
+  m = m || { name: '', role: 'member', email: '', whatsapp: '', active: true };
+  dialog(`<h3>${isNew ? 'Add a team member' : esc(m.name)}</h3><form id="mf"><div class="grid">
+      ${isNew ? '<label class="f full">Name <span class="req">*</span><input name="name" required maxlength="40" placeholder="As it should appear on deals"></label>' : ''}
+      <label class="f full">Role<select name="role">${Object.entries({ member: 'Sales Executive', lead: 'Sales Lead', viewer: 'Management (view only)' }).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f">Email<input name="email" type="email" value="${esc(m.email)}"><span class="hint">For assignment emails and the summary.</span></label>
+      <label class="f">WhatsApp<input name="whatsapp" type="tel" value="${esc(m.whatsapp)}" placeholder="07X XXX XXXX"></label>
+      ${isNew ? '' : `<label class="f full"><input type="checkbox" name="active" ${m.active ? 'checked' : ''} style="display:inline-block;width:auto;min-height:0;margin-right:6px">Active (can sign in)</label>`}
+    </div>
+    <div class="row" style="margin-top:12px">${isNew ? '' : '<button type="button" class="btn out" id="rpin">Reset PIN</button>'}<span class="sp"></span><button type="button" class="btn out" data-close>Cancel</button><button class="btn pri">Save</button></div></form>`, dlg => {
+    const f = $('#mf', dlg);
+    f.onsubmit = async ev => {
+      ev.preventDefault();
+      const mem = { isNew, name: isNew ? f.elements.name.value : m.name, role: f.elements.role.value, email: f.elements.email.value, whatsapp: f.elements.whatsapp.value, active: isNew ? true : f.elements.active.checked };
+      try {
+        const r = await act(() => call('staffSave', { member: mem }), 'Saved');
+        S.teamList = r.staff; dlg.remove(); await boot();
+        if (r.pin) pinShow(r.name, r.pin, mem.whatsapp, true);
+      } catch (e) { }
+    };
+    if ($('#rpin', dlg)) $('#rpin', dlg).onclick = async e => {
+      if (!confirmInline(e.target, 'Tap again to reset')) return;
+      try { const r = await act(() => call('staffPin', { name: m.name })); dlg.remove(); pinShow(r.name, r.pin, m.whatsapp, false); } catch (err) { }
+    };
+  });
+}
+function pinShow(name, pin, wa, isNew) {
+  const link = location.origin + location.pathname;
+  const text = `Regen Sales${isNew ? ' — you have been added' : ' — new PIN'}\nOpen: ${link}\nName: ${name}\nPIN: ${pin}\nInstall it (Chrome ⋮ → Install app) and tap 🔔 to turn on notifications.`;
+  const n = waNum(wa);
+  dialog(`<h3>${isNew ? esc(name) + ' added' : 'New PIN for ' + esc(name)}</h3>
+    <div class="nbox ok" style="font-size:16px">PIN: <b style="font-size:22px;letter-spacing:3px">${esc(pin)}</b></div>
+    <p class="small">Give this PIN to ${esc(name)}. ${isNew ? 'They sign in by choosing their name and typing the PIN.' : 'The old PIN no longer works.'}</p>
+    <div class="row">${n ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(n, text))}">Send on WhatsApp</a>` : ''}
+      <button class="btn out" id="pcopy">Copy message</button><span class="sp"></span><button class="btn pri" data-close>Done</button></div>`, d => {
+    $('#pcopy', d).onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => toast('Copied')); };
+  });
+}
+
+// ====== EXCEL ======
+const LIBS = { xlsx: ['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'] };
+const libP = {};
+function needLib(k) {
+  if (!libP[k]) libP[k] = LIBS[k].reduce((p, u) => p.then(() => loadScript(u)), Promise.resolve()).catch(e => { delete libP[k]; throw e; });
+  return libP[k];
+}
+const COPYRIGHT = '© ' + new Date().getFullYear() + ' Regen Renewables (Pvt) Ltd. All rights reserved. Confidential — for internal use of Regen Renewables (Pvt) Ltd. only. Not to be copied or shared without written permission.';
+const XL_COLS = [   // key, header, width, type
+  ['id', 'Opportunity ID', 12], ['quoteNo', 'Quotation No.', 12], ['customer', 'Opportunity / Customer', 32], ['exec', 'Sales Executive', 20], ['product', 'Product / Solution', 20],
+  ['category', 'Sales Category', 13], ['kw', 'Capacity (kW)', 10, 'num'], ['amount', 'Forecast Amount (LKR)', 16, 'num'], ['stage', 'Sales Stage', 18], ['prob', 'Probability', 10, 'pct'],
+  ['finance', 'Financial Ability', 10], ['grid', 'Grid Availability', 10], ['elecAcc', 'Electricity Acc.', 10], ['roof', 'Roof suitability', 10], ['prospect', 'Prospect Yes/No', 10],
+  ['closeDate', 'Expected Close', 13, 'date'], ['_w', 'Weighted Forecast (LKR)', 16, 'num'], ['fMonth', 'Forecast Month', 11, 'month'], ['status', 'Status', 11], ['lastUpdate', 'Last Update', 13, 'dt'],
+  ['nextAction', 'Next Action', 32], ['nextDate', 'Next Action Date', 13, 'date'], ['_q', 'Data Quality', 17], ['_f', 'Follow-up Flag', 18],
+  ['contact', 'Contact Person', 18], ['mobile', 'Mobile', 14], ['email', 'Email', 22], ['location', 'Location / Site', 18], ['source', 'Lead Source', 16], ['inquiryDate', 'Inquiry Date', 13, 'date'],
+  ['hotlineRef', 'Hotline Ref', 16], ['lostReason', 'Lost / Hold Reason', 18], ['notes', 'Remarks', 30]
+];
+function xlVal(d, c) {
+  if (c[0] === '_w') return isPipe(d) ? weightedOf(d) : null;
+  if (c[0] === '_q') return qualityOf(d) || null;
+  if (c[0] === '_f') return flagOf(d) || null;
+  const v = d[c[0]];
+  if (v === '' || v === undefined || v === null) return null;
+  if (c[3] === 'date') { const x = new Date(String(v) + 'T00:00:00Z'); return isNaN(x) ? v : x; }
+  if (c[3] === 'month') { const x = new Date(String(v) + '-01T00:00:00Z'); return isNaN(x) ? v : x; }
+  if (c[3] === 'dt') { const x = new Date(v); return isNaN(x) ? v : new Date(x.getTime() + 330 * 6e4); }
+  if (c[3] === 'num') return num(v);
+  if (c[3] === 'pct') return num(v) / 100;
+  return String(v);
+}
+function saveBlob(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+const XF = c => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + c } });
+async function downloadExcel(rows, title) {
+  if (!rows.length) return toast('No deals to download', true);
+  busy(true);
+  try {
+    await needLib('xlsx');
+    rows = sorted(rows);
+    const wb = new window.ExcelJS.Workbook();
+    wb.creator = S.me.name; wb.company = 'Regen Renewables (Pvt) Ltd.'; wb.title = 'Regen Sales Forecast - ' + title; wb.created = new Date();
+    const font = { name: 'Calibri', size: 11 };
+    const footer = '&L&8' + COPYRIGHT.replace(/&/g, '&&') + '&R&8Page &P of &N';
+    const ws = wb.addWorksheet('Forecast Tracker', { views: [{ state: 'frozen', xSplit: 3, ySplit: 1 }],
+      pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 }, headerFooter: { oddFooter: footer } });
+    ws.columns = XL_COLS.map(c => ({ header: c[1], key: c[0], width: c[2] }));
+    rows.forEach(d => ws.addRow(XL_COLS.map(c => xlVal(d, c))));
+    const hdr = ws.getRow(1); hdr.height = 30;
+    hdr.eachCell(c => { c.fill = XF('1F4E78'); c.font = Object.assign({}, font, { bold: true, color: { argb: 'FFFFFFFF' } }); c.alignment = { wrapText: true, horizontal: 'center', vertical: 'middle' }; });
+    const col = k => XL_COLS.findIndex(c => c[0] === k) + 1;
+    for (let r = 2; r <= rows.length + 1; r++) {
+      const row = ws.getRow(r);
+      XL_COLS.forEach((c, i) => {
+        const cell = row.getCell(i + 1);
+        cell.font = Object.assign({}, font); cell.alignment = { vertical: 'middle', wrapText: ['customer', 'nextAction', 'notes'].includes(c[0]) };
+        if (r % 2 === 0) cell.fill = XF('EAF3FB');
+        if (c[3] === 'date' || c[3] === 'dt') cell.numFmt = 'dd-mmm-yyyy';
+        if (c[3] === 'month') cell.numFmt = 'mmm yyyy';
+        if (c[3] === 'num') cell.numFmt = '#,##0';
+        if (c[3] === 'pct') cell.numFmt = '0%';
+      });
+      const q = row.getCell(col('_q')), f = row.getCell(col('_f'));
+      if (q.value === 'UPDATE REQUIRED') { q.fill = XF('F4CCCC'); q.font = Object.assign({}, font, { bold: true, color: { argb: 'FF9C0006' } }); }
+      else if (q.value === 'FORECAST READY') q.fill = XF('D9EAD3');
+      if (f.value === 'ACTION OVERDUE' || f.value === 'CLOSE DATE PASSED') { f.fill = XF('F4CCCC'); f.font = Object.assign({}, font, { bold: true }); }
+      else if (f.value === 'ON TRACK') f.fill = XF('D9EAD3');
+      else if (f.value) f.fill = XF('FCE5CD');
+    }
+    ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: rows.length + 1, column: XL_COLS.length } };
+    // ---- Summary: by executive and by month
+    const sm = wb.addWorksheet('Summary', { pageSetup: { orientation: 'portrait', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 }, headerFooter: { oddFooter: footer } });
+    sm.columns = [{ width: 28 }, { width: 12 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 12 }];
+    const put = (vals, style) => { const r = sm.addRow(vals); r.eachCell(c => { c.font = Object.assign({}, font, style && style.font); if (style && style.fill) c.fill = style.fill; c.alignment = { vertical: 'middle', wrapText: !!(style && style.wrap) }; }); return r; };
+    const H = { font: { bold: true, color: { argb: 'FFFFFFFF' } }, fill: XF('1F4E78') };
+    put(['Regen Renewables — Sales Forecast'], { font: { bold: true, size: 14, color: { argb: 'FF16213A' } } });
+    put([title + ' · ' + rows.length + ' deals'], { font: { color: { argb: 'FF475467' } } });
+    put(['Prepared by ' + S.me.name + ' on ' + fmt(new Date(), true) + '. Pipeline / weighted = Open + Committed deals.'], { font: { color: { argb: 'FF475467' } } });
+    sm.addRow([]);
+    put(['Sales Executive', 'Open deals', 'Pipeline (LKR)', 'Weighted (LKR)', 'Committed (LKR)', 'Won (LKR)', 'Overdue'], H);
+    const names = [...new Set(rows.map(d => d.exec).filter(Boolean))].sort();
+    const tot = figures(rows);
+    names.concat(['Total']).forEach((n, i) => {
+      const f = n === 'Total' ? tot : figures(rows.filter(d => eq(d.exec, n)));
+      const r = put([n, f.open, f.pipeline, f.weighted, f.sumAmt(f.committed), f.sumAmt(f.won), f.overdue.length], n === 'Total' ? { font: { bold: true } } : i % 2 === 0 ? { fill: XF('EAF3FB') } : null);
+      [3, 4, 5, 6].forEach(c => { r.getCell(c).numFmt = '#,##0'; });
+    });
+    sm.addRow([]);
+    put(['Forecast Month', 'Deals', 'Pipeline (LKR)', 'Weighted (LKR)'], H);
+    groupBy(tot.pipe, d => monthOf(d) || 'zz').sort((a, b) => a[0].localeCompare(b[0])).forEach(([m, l], i) => {
+      const r = put([m === 'zz' ? 'No month' : fmtMonth(m), l.length, l.reduce((a, d) => a + num(d.amount), 0), l.reduce((a, d) => a + weightedOf(d), 0)], i % 2 === 0 ? { fill: XF('EAF3FB') } : null);
+      [3, 4].forEach(c => { r.getCell(c).numFmt = '#,##0'; });
+    });
+    sm.addRow([]);
+    const cr = put([COPYRIGHT], { font: { italic: true, size: 9, color: { argb: 'FF667085' } }, wrap: true });
+    sm.mergeCells(cr.number, 1, cr.number, 7); cr.height = 30;
+    const buf = await wb.xlsx.writeBuffer();
+    saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Regen-Sales-Forecast-' + today() + '.xlsx');
+    toast('Excel downloaded');
+  } catch (e) { toast('Could not make the Excel file: ' + e.message, true); }
+  finally { busy(false); }
+}
+
+// ====== GO ======
+window.addEventListener('hashchange', () => { if (S.me) openFromHash(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = $('.dialog'); if (d) d.remove(); else if (S.openId) closeDeal(); } });
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || !S.me) return;
+  clearShownNotifications();
+  try { const d = await call('deals'); applyDeals(d); if (!S.openId) renderView(); } catch (e) { }
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', async e => {
+  const m = e.data || {};
+  if (!S.me) return;
+  if (m.type === 'refresh') { try { const d = await call('deals'); applyDeals(d); if (!S.openId) renderView(); } catch (err) { } }
+  if (m.type === 'open') {
+    const id = decodeURIComponent(String(m.url || '').split('#')[1] || '');
+    try { const d = await call('deals'); applyDeals(d); } catch (err) { }
+    if (/^OPP-/.test(id) && dealById(id)) openDeal(id); else renderView();
+    clearShownNotifications();
+  }
+});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => { });
+}
+start().then(() => { if (S.token) poll(); });
+</script>
+</body>
+</html>
