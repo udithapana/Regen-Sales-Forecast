@@ -275,6 +275,26 @@ table.d .pill{font-size:11px;margin-top:3px}
 .mcard .foot{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .mcard .share{font-size:12.5px;color:var(--ink2)}
 .mcard .share .pb i{background:var(--navy2)}
+/* deal window: history on the right, everything else on the left */
+.dgridw{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.dgridw>div{min-width:0}
+.hcard h3{display:flex;align-items:center;gap:8px}
+.hcard h3 .pill{margin-left:auto}
+.hcard .tl{padding-top:2px}
+.hcard .tl li{padding-bottom:16px}
+.hcard .tl li:last-child{border-color:transparent;padding-bottom:0}
+.hcard .tl li:first-child .bx{background:#eefaf3;border-color:#bfe8d0}
+.hcard .bx{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fafbfc}
+.hcard .tl .a{margin-top:1px}
+.hcard .tl .x{margin-top:3px}
+@media (min-width:1000px){
+  .sheet{width:min(1240px,94vw)}
+  .dgridw{grid-template-columns:minmax(0,1fr) minmax(330px,37%);grid-template-rows:auto 1fr;gap:12px 14px}
+  .dgridw .dA{grid-column:1;grid-row:1}.dgridw .dC{grid-column:1;grid-row:2}
+  .dgridw .dH{grid-column:2;grid-row:1/3;position:sticky;top:calc(var(--hh,86px) + 14px)}
+  .dgridw .dA>.sec:last-child{margin-bottom:0}
+  .hcard{max-height:calc(100vh - var(--hh,86px) - 28px);overflow-y:auto}
+}
 @media (min-width:1100px){
   .dash{grid-template-columns:minmax(0,1fr) clamp(390px,28vw,530px)}
   .kset.k5{grid-template-columns:repeat(5,1fr)}.kset.k4{grid-template-columns:repeat(4,1fr)}
@@ -322,7 +342,7 @@ table.d .pill{font-size:11px;margin-top:3px}
 // ====== CONFIG ======
 // Paste the Apps Script web app /exec URL here after you deploy Code.gs (it can also be entered on the sign-in screen).
 const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbzgLmWsLki6Uw6O-OCPaN4HyxD-JwBJdhz85-L_8xfLuWUmt862NxVGRzGzg8S5sxWj/exec';
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const APP_NAME = 'Regen Sales Forecast';
 // localStorage keys — this app's own keys only (several apps share udithapana.github.io)
 const LS = { api: 'rsf_api', auth: 'rsf_auth', name: 'rsf_name', push: 'rsf_push', installed: 'rsf_installed', wa: 'rsf_wa', view: 'rsf_view' };
@@ -1067,7 +1087,7 @@ async function openDeal(id) {
   document.body.style.overflow = 'hidden';
   ov.addEventListener('click', e => { if (e.target === ov) closeDeal(); });
   drawDeal(d);
-  try { const log = await call('log', { id }); if (S.openId === id && $('#hist')) $('#hist').innerHTML = histHtml(log); } catch (e) { if ($('#hist')) $('#hist').innerHTML = `<p class="small">${esc(e.message)}</p>`; }
+  try { const log = await call('log', { id }); if (S.openId === id && $('#hist')) $('#hist').innerHTML = histHtml(log, dealById(id) || d); } catch (e) { if ($('#hist')) $('#hist').innerHTML = `<p class="small">${esc(e.message)}</p>`; }
 }
 function closeDeal(keepHash) {
   const ov = $('#dov'); if (ov) ov.remove();
@@ -1076,8 +1096,11 @@ function closeDeal(keepHash) {
   if (!keepHash && /^#OPP-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   if (!keepHash) renderView();
 }
-function histHtml(log) {
-  return log.length ? `<ul class="tl">${log.map(l => `<li><div class="w">${esc(fmt(l.time, true))} · ${esc(l.by)}</div><div class="a">${esc(l.action)}</div>${l.detail ? `<div class="x">${esc(l.detail)}</div>` : ''}</li>`).join('')}</ul>` : '<p class="small">No history yet.</p>';
+function histHtml(log, d) {
+  const items = log.slice();
+  if (d && d.createdAt && !log.some(l => l.action === 'Created')) items.push({ time: d.createdAt, by: d.createdBy || '', action: 'Added to the app', detail: d.sourceRef ? 'From ' + d.sourceRef : '' });
+  const n = $('#hcount'); if (n) n.textContent = items.length;
+  return items.length ? `<ul class="tl">${items.map(l => `<li><div class="bx"><div class="w">${esc(fmt(l.time, true))}${l.by ? ' · ' + esc(l.by) : ''}</div><div class="a">${esc(l.action)}</div>${l.detail ? `<div class="x">${esc(l.detail)}</div>` : ''}</div></li>`).join('')}</ul>` : '<p class="small">No history yet.</p>';
 }
 function drawDeal(d) {
   const sh = $('#dov .sheet'); if (!sh) return;
@@ -1088,7 +1111,7 @@ function drawDeal(d) {
       <div class="ref">${esc(d.id)} · ${esc(d.exec)}</div><div class="cu">${esc(d.customer)}</div>
       <small>${esc(d.product || '')}${d.kw ? ' · ' + esc(d.kw) + ' kW' : ''}${d.location ? ' · ' + esc(d.location) : ''}</small></div>
       <button class="ibtn" id="dcl" aria-label="Close">✕</button></div></div>
-    <div class="sbody">
+    <div class="sbody"><div class="dgridw"><div class="dA">
       <div class="row" style="margin-bottom:10px"><span class="pill ${statCls(d.status)}">${esc(d.status)}</span><span class="pill">${esc(d.stage)}</span>${f ? `<span class="pill ${flagCls(f)}">${esc(f)}</span>` : ''}${qy ? `<span class="pill ${qy === 'UPDATE REQUIRED' ? 'g-amb' : 'g-grn'}">${esc(qy)}</span>` : ''}</div>
       <div class="money">
         <div><span>Forecast amount</span><b>${num(d.amount) > 0 ? 'LKR ' + mn(d.amount) : '—'}</b></div>
@@ -1099,8 +1122,9 @@ function drawDeal(d) {
       </div>
       ${mob || d.email ? `<div class="row" style="margin-bottom:12px">${mob ? `<a class="btn out sm" href="tel:+${mob}">📞 Call ${esc(d.contact || '')}</a><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(mob, ''))}">WhatsApp</a>` : ''}${d.email ? `<a class="btn out sm" href="mailto:${esc(d.email)}">✉ Email</a>` : ''}</div>` : ''}
       ${ed ? quickHtml(d) : `<div class="card sec"><h3>Add a comment</h3><textarea class="in" id="cm" placeholder="Your comment for ${esc(d.exec)}…"></textarea>
-        <div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn pri" id="csave">Add comment</button></div></div>`}
-      <div class="card sec"><h3>Details</h3><dl class="dl">
+        <div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn pri" id="csave">Add comment</button></div></div>`}</div>
+      <div class="dH"><div class="card hcard"><h3>History<span class="pill" id="hcount"></span></h3><div id="hist"><p class="small">Loading…</p></div></div></div>
+      <div class="dC"><div class="card sec"><h3>Details</h3><dl class="dl">
         ${row('Opportunity ID', d.id)}${row('Quotation No.', d.quoteNo)}${row('Sales executive', d.exec)}${row('Product / solution', d.product)}${row('Sales category', d.category)}
         ${row('Capacity', d.kw ? Number(d.kw).toLocaleString('en-US') + ' kW' : '')}${row('Forecast amount', lkr(d.amount))}${row('Weighted forecast', weightedOf(d) ? lkr(weightedOf(d)) : '')}
         ${row('Sales stage', d.stage)}${row('Probability', d.prob !== '' ? d.prob + '%' : '')}${row('Status', d.status)}${row('Lost / hold reason', d.lostReason)}
@@ -1110,16 +1134,16 @@ function drawDeal(d) {
         ${row('Contact person', d.contact)}${row('Mobile', d.mobile)}${row('Email', d.email)}${row('Location / site', d.location)}${row('Lead source', d.source)}${row('Inquiry date', fmtDay(d.inquiryDate))}${row('Hotline ref', d.hotlineRef)}
         ${row('Remarks', d.notes)}${row('Last update', d.lastUpdate ? fmt(d.lastUpdate, true) + (d.updatedBy ? ' · ' + d.updatedBy : '') : '')}${row('Created', d.createdAt ? fmt(d.createdAt, true) + (d.createdBy ? ' · ' + d.createdBy : '') : '')}${row('Imported from', d.sourceRef)}
       </dl>${ed ? '<button class="btn out sm" id="edall" style="margin-top:10px">✏ Edit all details</button>' : ''}</div>
-      <div class="card sec"><h3>History</h3><div id="hist"><p class="small">Loading…</p></div></div>
       ${isLead() ? `<div class="row"><span class="sp"></span><button class="btn red sm" id="del">🗑 Delete deal</button></div>` : ''}
-    </div>`;
+    </div></div></div>`;
+  sh.style.setProperty('--hh', $('.shead', sh).offsetHeight + 'px');
   $('#dcl', sh).onclick = () => closeDeal();
   if (ed) wireQuick(sh, d);
   else $('#csave', sh).onclick = async () => {
     const c = $('#cm', sh).value.trim(); if (!c) return toast('Write a comment first', true);
     try { const r = await act(() => call('update', { id: d.id, changes: {}, comment: c }), 'Comment added'); mergeDeal(r.deal); refreshOpen(r.deal); } catch (e) { }
   };
-  if ($('#edall', sh)) $('#edall', sh).onclick = () => { const b = $('.sbody', sh); b.innerHTML = '<div id="frm"></div>'; dealForm($('#frm', b), d); sh.scrollTop = 0; };
+  if ($('#edall', sh)) $('#edall', sh).onclick = () => { const b = $('.dA', sh); $('.dC', sh).remove(); b.innerHTML = '<div id="frm"></div>'; dealForm($('#frm', b), d); sh.scrollTop = 0; };
   if ($('#del', sh)) $('#del', sh).onclick = async e => {
     if (!confirmInline(e.target, 'Tap again to delete ' + d.id)) return;
     try { await act(() => call('remove', { id: d.id }), d.id + ' deleted'); S.deals = S.deals.filter(x => x.id !== d.id); closeDeal(); } catch (err) { }
@@ -1127,7 +1151,7 @@ function drawDeal(d) {
 }
 async function refreshOpen(deal) {
   drawDeal(deal);
-  try { const log = await call('log', { id: deal.id }); if (S.openId === deal.id && $('#hist')) $('#hist').innerHTML = histHtml(log); } catch (e) { }
+  try { const log = await call('log', { id: deal.id }); if (S.openId === deal.id && $('#hist')) $('#hist').innerHTML = histHtml(log, deal); } catch (e) { }
 }
 function quickHtml(d) {
   const lostish = d.status === 'Lost' || d.status === 'On Hold';
