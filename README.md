@@ -19,7 +19,7 @@ Developed by K U S Panagoda.
   - Text dates were changed to real dates: "December" → 31 Dec 2026, "January"–"April" → end of that month in 2027, "Q2 2027" → 30 Jun 2027, and "30/01/2027" → 30 Jan 2027. The original text is kept in **Imported From**. "Pending", "Already", "-" and "?" were left blank.
   - Probability is stored as a percentage (75 = 75 %). Amounts of 0 or "?" were left blank, so those deals show **UPDATE REQUIRED** until an amount is entered.
 - **Summary**: live formulas showing pipeline / weighted / won by sales executive and the next 12 forecast months.
-- **Staff**: Dharshana (Sales Lead, PIN 6905), Anjana Madushanka, Kaweesh Weerasinghe and Harsha Perera (Sales Executives). Manjula Priyadarshani is listed but switched off.
+- **Staff**: Dharshana (Sales Lead), Anjana Madusanka, Kavish Weerasinghe and Harsha Perera (Sales Executives). Manjula Priyadarshani is listed but switched off.
 - **Lists**: products, categories, stages with their default probability, statuses, lead sources, lost reasons. Edit them here and the app follows.
 - **Settings**: "Not updated after (days)" = 7, morning summary hour = 8, and the weekly update day = Monday.
 
@@ -29,7 +29,7 @@ Developed by K U S Panagoda.
 1. Upload `Regen-Sales-Forecast-Data.xlsx` to Google Drive (the same account as the Hotline server is fine) → open it → **File → Save as Google Sheets**. Work in the new Google Sheet from now on.
 2. **Extensions → Apps Script**. Delete the sample code, paste all of `Code.gs`, and click **Save**.
 3. Select **setup** in the function list and click **Run**. Allow the permissions it asks for (Sheets, email, external requests, triggers).
-   The log lists everyone's PIN. Dharshana keeps 6905; the others get new PINs.
+   The log lists everyone's PIN. Anyone without a PIN gets a new one.
 4. **Deploy → New deployment → Web app**. Set Execute as **Me** and Who has access **Anyone**, then click **Deploy**. Copy the `/exec` URL.
 
 ### 2. GitHub Pages
